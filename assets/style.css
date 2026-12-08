@@ -1,0 +1,172 @@
+/* VnEngine website. Muted Windows-style greys, thin Roboto, plain links. Matches the approved launcher (v3). */
+@font-face { font-family: "Roboto"; font-weight: 300; src: url(fonts/Roboto-Light.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: "Roboto"; font-weight: 400; src: url(fonts/Roboto-Regular.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: "Roboto"; font-weight: 500; src: url(fonts/Roboto-Medium.ttf) format("truetype"); font-display: swap; }
+
+:root {
+  --bg: #202020; --bg-2: #262626; --bg-3: #2d2d2d;
+  --text: #e4e4e4; --muted: #9a9a9a; --faint: #6f6f6f;
+  --line: #3a3a3a; --accent: #5b9bd5; --accent-hover: #7db3e3;
+  --code: #1a1a1a; --code-text: #cfcfcf; --ok: #7fb685;
+  --shadow: 0 1px 0 rgba(255,255,255,.03), 0 20px 50px rgba(0,0,0,.35);
+}
+:root.light {
+  --bg: #f3f3f3; --bg-2: #ebebeb; --bg-3: #e2e2e2;
+  --text: #222; --muted: #666; --faint: #999;
+  --line: #d4d4d4; --accent: #2f6fb0; --accent-hover: #1f5a96;
+  --code: #fafafa; --code-text: #333; --ok: #3d8a48;
+  --shadow: 0 1px 0 rgba(0,0,0,.03), 0 20px 50px rgba(0,0,0,.10);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 300 17px/1.6 "Roboto", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background .2s, color .2s;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); }
+img { max-width: 100%; height: auto; display: block; }
+p code, li code { font-size: .86em; color: var(--text); }
+code, pre { font-family: "Cascadia Mono", Consolas, "Roboto Mono", ui-monospace, monospace; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+/* Top bar */
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; height: 64px; gap: 36px; }
+.brand { color: var(--text); font-weight: 400; font-size: 20px; letter-spacing: .2px; }
+.brand:hover { color: var(--text); }
+.nav { display: flex; gap: 28px; flex: 1; }
+.nav a { color: var(--muted); font-size: 15px; }
+.nav a:hover, .nav a.on { color: var(--text); }
+.top .theme { color: var(--faint); font-size: 14px; background: none; border: 0; cursor: pointer; font: inherit; font-size: 14px; padding: 0; }
+.top .theme:hover { color: var(--text); }
+
+/* Hero */
+.hero { padding-top: 88px; padding-bottom: 56px; }
+.hero h1 { font-weight: 300; font-size: 54px; line-height: 1.12; margin: 0 0 20px; letter-spacing: -.5px; max-width: 760px; }
+.hero p.lead { color: var(--muted); font-size: 20px; max-width: 620px; margin: 0 0 36px; }
+.cta { display: flex; align-items: baseline; gap: 28px; flex-wrap: wrap; }
+.cta .main { font-size: 22px; font-weight: 400; }
+.cta .main::after { content: " \2192"; }
+.cta .sub { color: var(--faint); font-size: 14px; }
+.cta .sub a { color: var(--muted); }
+.cta .sub a:hover { color: var(--text); }
+
+.shot { border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.hero .shot { margin-top: 64px; }
+
+/* Sections in the launcher's style: heading, thin rule, plain content */
+section { padding: 56px 0; }
+h2 { font-weight: 300; font-size: 30px; margin: 0 0 8px; }
+h2 + .sub, .section-sub { color: var(--muted); margin: 0 0 28px; }
+h3 { font-weight: 400; font-size: 18px; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 48px; }
+.cols ul { list-style: none; padding: 0; margin: 0; }
+.cols li { padding: 5px 0; color: var(--text); }
+.cols li span { display: block; color: var(--muted); font-size: 15px; }
+
+.split { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+.split.top { align-items: start; }
+.split.rev { grid-template-columns: 7fr 5fr; }
+.split p { color: var(--muted); }
+
+pre.script {
+  margin: 0; background: var(--code); color: var(--code-text); border: 1px solid var(--line); border-radius: 6px;
+  padding: 22px 24px; font-size: 14.5px; line-height: 1.65; overflow-x: auto;
+}
+pre .k { color: #c586c0; } pre .s { color: #ce9178; } pre .c { color: var(--faint); } pre .n { color: #9cdcfe; }
+:root.light pre .k { color: #8a3d8a; } :root.light pre .s { color: #a04a1a; } :root.light pre .n { color: #1f5f8f; }
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gallery figure { margin: 0; }
+.gallery figcaption { color: var(--muted); font-size: 14px; padding-top: 10px; }
+
+/* Plain table / list rows */
+table.rows { width: 100%; border-collapse: collapse; }
+table.rows td, table.rows th { text-align: left; padding: 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.rows th { font-weight: 400; color: var(--muted); font-size: 14px; }
+table.rows td.r, table.rows th.r { text-align: right; padding-left: 24px; white-space: nowrap; }
+.muted { color: var(--muted); } .faint { color: var(--faint); } .small { font-size: 14px; }
+.hash { font-family: Consolas, ui-monospace, monospace; font-size: 12px; color: var(--faint); word-break: break-all; }
+.tag { font-size: 12px; color: var(--faint); border: 1px solid var(--line); border-radius: 3px; padding: 1px 6px; margin-left: 8px; vertical-align: 2px; }
+
+/* Page header (inner pages) */
+.page-head { padding-top: 64px; padding-bottom: 24px; }
+.page-head h1 { font-weight: 300; font-size: 42px; margin: 0 0 10px; }
+.page-head p { color: var(--muted); margin: 0; max-width: 640px; }
+
+/* Plugin store */
+.search { display: flex; gap: 32px; align-items: center; margin: 32px 0 8px; }
+.search input {
+  flex: 1; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--text);
+  font: 300 18px "Roboto", sans-serif; padding: 10px 0; outline: none;
+}
+.search input:focus { border-bottom-color: var(--accent); }
+.filters { display: flex; gap: 20px; font-size: 14px; }
+.filters a { color: var(--muted); } .filters a.on, .filters a:hover { color: var(--text); }
+.plugin { display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.plugin .name { font-size: 19px; font-weight: 400; color: var(--text); }
+.plugin .meta { color: var(--faint); font-size: 14px; margin-left: 10px; }
+.plugin .desc { color: var(--muted); grid-column: 1; margin: 2px 0 0; }
+.plugin code { grid-column: 1; font-size: 13px; color: var(--code-text); }
+.plugin .get { grid-row: 1 / span 3; grid-column: 2; text-align: right; font-size: 15px; white-space: nowrap; }
+.plugin .get .faint { display: block; font-size: 13px; }
+
+.note { border-left: 2px solid var(--line); padding: 4px 0 4px 18px; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); margin-top: 72px; }
+footer .wrap { display: flex; justify-content: space-between; padding-top: 28px; padding-bottom: 40px; color: var(--faint); font-size: 14px; gap: 20px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 24px; } footer a { color: var(--muted); } footer a:hover { color: var(--text); }
+
+.light-only { display: none; } :root.light .light-only { display: block; } :root.light .dark-only { display: none; }
+
+@media (max-width: 860px) {
+  .wrap { padding: 0 20px; }
+  .nav { gap: 16px; } .nav a:last-child { display: none; } .top .wrap { gap: 20px; }
+  .hero { padding-top: 56px; } .hero h1 { font-size: 38px; }
+  .cols, .gallery { grid-template-columns: 1fr; }
+  .split, .split.top { align-items: start; }
+.split.rev { grid-template-columns: 1fr; gap: 28px; }
+  .plugin { grid-template-columns: 1fr; } .plugin .get { grid-row: auto; grid-column: 1; text-align: left; }
+}
+
+/* Docs */
+.docs { display: grid; grid-template-columns: 200px 1fr; gap: 56px; }
+.toc { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; gap: 10px; padding-top: 56px; font-size: 15px; }
+.toc a { color: var(--muted); } .toc a:hover { color: var(--text); }
+.doc { padding: 48px 0; max-width: 760px; }
+.doc h2 { margin-bottom: 20px; }
+.doc h3 { margin-top: 36px; }
+.doc p, .doc li { color: var(--muted); } .doc strong { color: var(--text); font-weight: 400; }
+.doc pre.script { margin: 16px 0 24px; }
+.doc :not(pre) > code { font-size: 14px; color: var(--text); background: var(--bg-3); padding: 1px 5px; border-radius: 3px; }
+@media (max-width: 860px) { .docs { grid-template-columns: 1fr; } .toc { position: static; padding-top: 0; flex-direction: row; flex-wrap: wrap; } }
+
+/* Brand in the top bar: the mark plus the name */
+.brand { display: flex; align-items: center; gap: 2px; }
+#navMark { height: 26px; width: auto; }
+#navText img { height: 34px; width: auto; }
+
+/* First-visit logo intro: the reveal video, then its last frame (rebuilt from real elements, placed with the
+   same object-fit: contain maths as the video) flies into the top bar. --u is one video pixel. */
+#intro { display: none; }
+html.intro #intro { display: block; position: fixed; inset: 0; z-index: 100; background: #000; }
+html.intro .brand { visibility: hidden; }
+#intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.lockup { position: absolute; left: 50%; top: 50%; width: calc(1920 * var(--u)); height: calc(1080 * var(--u)); transform: translate(-50%, -50%); visibility: hidden; }
+.lockup > * { position: absolute; }
+.lock-mark { left: calc(690 * var(--u)); top: calc(224 * var(--u)); width: calc(540 * var(--u)); height: calc(414 * var(--u)); }
+.lock-name { left: calc(648 * var(--u)); top: calc(636 * var(--u)); width: calc(630 * var(--u)); height: calc(224 * var(--u)); }
+.lock-sub { left: 0; right: 0; top: calc(827.4 * var(--u)); text-align: center; white-space: nowrap; color: #a8a8a8;
+  font: 400 calc(34 * var(--u))/1 "Roboto", sans-serif; letter-spacing: .28em; padding-left: .28em; }
+#intro { --u: min(100vw / 1920, 100vh / 1080); }
+.intro-sound { position: absolute; right: 24px; bottom: 20px; background: none; border: 0; padding: 6px 0; cursor: pointer;
+  color: #8a8a8a; font: 300 14px "Roboto", sans-serif; }
+.intro-sound::before { content: "\266A  "; }
+.intro-sound:hover { color: #e4e4e4; }

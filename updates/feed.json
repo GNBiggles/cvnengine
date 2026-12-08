@@ -1,0 +1,5 @@
+{
+  "version": "0.1.1",
+  "notes": "Test update: if you can read this, the launcher found the new version online.",
+  "windows": { "url": "CVNEngine-0.1.1-Setup.exe", "sha256": "9f3883bbdc51930928536801eb93a5fa592ee06470d2d931e112f504ae050880" }
+}
