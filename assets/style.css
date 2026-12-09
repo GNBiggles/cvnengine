@@ -170,3 +170,8 @@ html.intro .brand { visibility: hidden; }
   color: #8a8a8a; font: 300 14px "Roboto", sans-serif; }
 .intro-sound::before { content: "\266A  "; }
 .intro-sound:hover { color: #e4e4e4; }
+
+/* Release notes on the Download page */
+.doc.notes { padding: 0 0 40px; max-width: 820px; }
+.doc.notes h4 { font-weight: 400; font-size: 16px; color: var(--text); margin: 26px 0 6px; }
+.doc.notes ul { padding-left: 20px; margin: 0; }

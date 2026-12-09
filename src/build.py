@@ -31,7 +31,7 @@ try{{var f=/intro=1/.test(location.search);if(f||(!localStorage.getItem('cvn-int
 """
 foot = """
 <footer><div class="wrap">
-  <span>CVNEngine+ 0.1.0 &nbsp;&middot;&nbsp; Free to use. Games you make are yours.</span>
+  <span>CVNEngine+ 0.1.2 &nbsp;&middot;&nbsp; Free to use. Games you make are yours.</span>
   <nav><a href="download.html">Download</a><a href="plugins.html">Plugins</a><a href="updates/feed.json">Update feed</a></nav>
 </div></footer>
 <script src="assets/site.js"></script>
@@ -64,5 +64,9 @@ def docs_page():
 for name, title in pages.items():
     links = "".join(f'<a href="{h.split("#")[0]}.html{"#"+h.split("#")[1] if "#" in h else ""}"{" class=on" if h == name else ""}>{t}</a>' for h, t in nav)
     body = docs_page() if name == "docs" else (root / "src" / f"{name}.html").read_text()
+    if "{{RELEASE_NOTES}}" in body:   # the newest release's notes, from src/release-notes.md
+        md = re.sub(r"^# (.*)\n+Released (.*?)\.(.*)\n", r'### \1 <span class="faint small">&nbsp;\2</span>\n', (root / "src" / "release-notes.md").read_text(), count=1, flags=re.M)
+        md = re.sub(r"^## ", "#### ", md, flags=re.M)
+        body = body.replace("{{RELEASE_NOTES}}", markdown.markdown(md))
     (root / f"{name}.html").write_text(head.format(title=title, links=links, intro=INTRO) + body + foot)
     print("built", name)

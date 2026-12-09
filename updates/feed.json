@@ -1,5 +1,5 @@
 {
-  "version": "0.1.1",
-  "notes": "Test update: if you can read this, the launcher found the new version online.",
-  "windows": { "url": "CVNEngine-0.1.1-Setup.exe", "sha256": "9f3883bbdc51930928536801eb93a5fa592ee06470d2d931e112f504ae050880" }
+  "version": "0.1.2",
+  "notes": "CVNEngine+ 0.1.2: new name and logo, add existing projects by drag and drop, safer updates, and engine fixes. See the release notes on the website.",
+  "windows": { "url": "CVNEngine-0.1.2-Setup.exe", "sha256": "ee2401d5f568f63419d118948d2c78c822f29b0feb01c8610eefa08924be974a" }
 }

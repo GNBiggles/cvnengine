@@ -25,7 +25,7 @@ try{var f=/intro=1/.test(location.search);if(f||(!localStorage.getItem('cvn-intr
 <main>
 <div class="wrap page-head">
   <h1>Download</h1>
-  <p>CVNEngine+ 0.1.0, released December 2026. Free to use; the games you make are yours to sell or give away.</p>
+  <p>CVNEngine+ 0.1.2, released 9 December 2026. Free to use; the games you make are yours to sell or give away.</p>
 </div>
 
 <section style="padding-top:24px"><div class="wrap">
@@ -33,15 +33,15 @@ try{var f=/intro=1/.test(location.search);if(f||(!localStorage.getItem('cvn-intr
     <tr><th>Platform</th><th>File</th><th class="r">Size</th><th class="r"></th></tr>
     <tr>
       <td>Windows 10 and 11</td>
-      <td>CVNEngine-0.1.0-Setup.exe<div class="hash">sha256 fdecdf83f8494b5fd7330f368a1decc51de5eb6b6f1e5585a6c30119685badb6</div></td>
+      <td>CVNEngine-0.1.2-Setup.exe<div class="hash">sha256 ee2401d5f568f63419d118948d2c78c822f29b0feb01c8610eefa08924be974a</div></td>
       <td class="r muted">76 MB</td>
-      <td class="r"><a href="downloads/CVNEngine-0.1.0-Setup.exe">Download</a></td>
+      <td class="r"><a href="downloads/CVNEngine-0.1.2-Setup.exe">Download</a></td>
     </tr>
     <tr>
       <td>Windows, zipped <span class="tag">if your browser blocks the .exe</span></td>
-      <td>CVNEngine-0.1.0-Setup.zip<div class="hash">sha256 d4e00219414b123ce7a332f12437ae163230988cddc7669505c33f88b913877b</div></td>
+      <td>CVNEngine-0.1.2-Setup.zip<div class="hash">sha256 125888408daf0fa5d1fac3f67cdd4917ec75d03bc400dcbb8956525d7a7f5881</div></td>
       <td class="r muted">76 MB</td>
-      <td class="r"><a href="downloads/CVNEngine-0.1.0-Setup.zip">Download</a></td>
+      <td class="r"><a href="downloads/CVNEngine-0.1.2-Setup.zip">Download</a></td>
     </tr>
     <tr id="other">
       <td>macOS</td><td class="muted">The engine for Mac is coming. Games you build already run on Mac.</td><td></td><td class="r faint">Soon</td>
@@ -70,7 +70,46 @@ try{var f=/intro=1/.test(location.search);if(f||(!localStorage.getItem('cvn-intr
 
 <section id="changes"><div class="wrap">
   <h2>What's new</h2>
-  <h3>0.1.0 <span class="faint small">&nbsp;December 2026</span></h3>
+  <div class="doc notes"><h3>CVNEngine+ 0.1.2 <span class="faint small">&nbsp;9 December 2026</span></h3>
+<h4>New name and logo</h4>
+<ul>
+<li>VnEngine is now <strong>CVNEngine+</strong> (Covex Visual Novel Engine), with the new orange logo on the program,
+  the taskbar, the launcher window and the installer.</li>
+<li>Nothing is lost from before the rename: existing <code>VnEngine Projects</code>, plugins, backgrounds, settings
+  and saves keep being used. Installing removes the old VnEngine program and its shortcuts only.</li>
+</ul>
+<h4>Launcher</h4>
+<ul>
+<li>Add a project from anywhere: drag its folder onto the launcher, or click <strong>Add Existing</strong>. The project
+  stays where it is (nothing is copied); <strong>Remove from List</strong> forgets it without touching the files.</li>
+<li>Each game window shows its own project icon (game.yaml <code>icon:</code>, icon.png or gui/window_icon.png).</li>
+<li>Fixed: clicks inside a running game no longer also click the launcher behind it.</li>
+</ul>
+<h4>Updates</h4>
+<ul>
+<li>The launcher checks the CVNEngine+ website at startup and shows <strong>Update to x.y.z</strong> at the bottom.
+  Downloads are checked against their sha256 before they run.</li>
+<li>Updating keeps your projects, settings, preferences and saves; only the engine's own files are replaced.</li>
+<li>Uninstalling or upgrading now deletes only the engine's own files, never a whole folder.</li>
+<li>Downloaded update installers (about 80 MB) are cleaned up from the temp folder afterwards.</li>
+</ul>
+<h4>Engine</h4>
+<ul>
+<li><code>a if condition else b</code> works in scripts and screens.</li>
+<li><code>Character(...)</code> accepts Ren'Py's who_/what_/window_ settings; what_color, what_size, what_bold,
+  what_italic, what_font, what_prefix, what_suffix and who_color are applied.</li>
+<li><code>item("id")</code> has <code>.icon</code> and <code>.count</code>, like <code>inventory_items()</code>.</li>
+<li><code>show text</code> understands text tags (<code>{size=+12}</code>, <code>{color=...}</code>, ...) and line breaks, centred.</li>
+<li>C# game code can <code>give</code>, <code>take</code> and <code>buy</code> through <code>Game.Do(...)</code>.</li>
+<li>Drags no longer swap places when one is hidden with <code>if</code> (a <code>drag_name</code> keeps its position by name).</li>
+<li>Hotspot and map hover glow is white whatever colour the mask is painted in.</li>
+</ul>
+<h4>Samples</h4>
+<ul>
+<li>New sample game <strong>Tsukimi Curios</strong> (about 10-15 minutes) showing layered images, drag and drop,
+  NVL, a custom shop, side images, a hotspot and more.</li>
+</ul></div>
+  <h3>0.1.0 <span class="faint small">&nbsp;December 2026 &nbsp;&middot;&nbsp; first version</span></h3>
   <div class="cols" style="grid-template-columns:repeat(2,1fr)">
   <ul>
     <li>Ren'Py-style scripts in .vns or .rpy files</li>
@@ -94,7 +133,7 @@ try{var f=/intro=1/.test(location.search);if(f||(!localStorage.getItem('cvn-intr
 </main>
 
 <footer><div class="wrap">
-  <span>CVNEngine+ 0.1.0 &nbsp;&middot;&nbsp; Free to use. Games you make are yours.</span>
+  <span>CVNEngine+ 0.1.2 &nbsp;&middot;&nbsp; Free to use. Games you make are yours.</span>
   <nav><a href="download.html">Download</a><a href="plugins.html">Plugins</a><a href="updates/feed.json">Update feed</a></nav>
 </div></footer>
 <script src="assets/site.js"></script>
