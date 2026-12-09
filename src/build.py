@@ -32,7 +32,7 @@ try{{var f=/intro=1/.test(location.search);if(f||(!localStorage.getItem('cvn-int
 """
 foot = """
 <footer><div class="wrap">
-  <span>&copy; 2026 Covex. All rights reserved. &nbsp;&middot;&nbsp; CVNEngine+ 0.1.4 is free to use, and the games you make with it are yours.</span>
+  <span>&copy; 2026 Covex. All rights reserved. &nbsp;&middot;&nbsp; CVNEngine+ 0.1.5 is free to use, and the games you make with it are yours.</span>
   <nav><a href="download.html">Download</a><a href="plugins.html">Plugins</a><a href="updates/feed.json">Update feed</a></nav>
 </div></footer>
 <script src="assets/site.js"></script>

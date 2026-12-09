@@ -1,4 +1,14 @@
-# CVNEngine+ 0.1.4
+# CVNEngine+ 0.1.5
+
+Released 9 December 2026. Windows installer: CVNEngine-0.1.5-Setup.exe (also as a .zip).
+
+## Fixes
+- Clicks and key presses are no longer lost on slower computers. When drawing a frame took long, the engine
+  could forget a click before the buttons on screen saw it; now every click and key press is kept until a
+  frame has handled it (and still only handled once).
+- Keyboard and gamepad focus keep working on slow frames too.
+
+# CVNEngine+ 0.1.4 (earlier)
 
 Released 9 December 2026. Windows installer: CVNEngine-0.1.4-Setup.exe (also as a .zip).
 
