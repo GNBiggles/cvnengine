@@ -1,5 +1,5 @@
 {
-  "version": "0.1.2",
-  "notes": "CVNEngine+ 0.1.2: new name and logo, add existing projects by drag and drop, safer updates, and engine fixes. See the release notes on the website.",
-  "windows": { "url": "CVNEngine-0.1.2-Setup.exe", "sha256": "ee2401d5f568f63419d118948d2c78c822f29b0feb01c8610eefa08924be974a" }
+  "version": "0.1.4",
+  "notes": "CVNEngine+ 0.1.4: character names show [variables] like the player's name, text_color on buttons works, and more fixes.",
+  "windows": { "url": "CVNEngine-0.1.4-Setup.exe", "sha256": "d324e7a5d7e930d3d30b6a1d697fea9ac8b990f087c4f3031ce9588df6e5b6fc" }
 }

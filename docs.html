@@ -1,461 +1,137 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CVNEngine+ documentation</title>
-<meta name="description" content="CVNEngine+ is a free desktop engine for making visual novels, in the style of Ren'Py, with inventory, shops, maps and plugins built in.">
-<link rel="icon" href="assets/img/brand/favicon.ico" sizes="48x48">
-<link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css">
-<script>try{if(/theme=light/.test(location.search)||localStorage.getItem('vn-theme')==='light')document.documentElement.classList.add('light')}catch(e){}
-try{var f=/intro=1/.test(location.search);if(f||(!localStorage.getItem('cvn-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('intro')}catch(e){}</script>
-</head>
-<body>
-<div id="intro" aria-hidden="true">
-<video playsinline preload="auto"><source src="assets/video/intro.webm" type="video/webm"><source src="assets/video/intro.mp4" type="video/mp4"></video>
-<div class="lockup"><img class="lock-mark" src="assets/img/brand/mark.svg" alt=""><img class="lock-name" src="assets/img/brand/cvnengine-text-for-dark-bg.svg" alt=""><span class="lock-sub">COVEX VISUAL NOVEL ENGINE</span></div>
-<button class="intro-sound" type="button" hidden>Sound on</button></div>
-<header class="top"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="CVNEngine+"><img id="navMark" src="assets/img/brand/mark.svg" alt=""><span id="navText"><img class="dark-only" src="assets/img/brand/cvnengine-text-for-dark-bg.svg" alt="CVNEngine+"><img class="light-only" src="assets/img/brand/cvnengine-text-for-light-bg.svg" alt=""></span></a>
-  <nav class="nav"><a href="download.html">Download</a><a href="plugins.html">Plugins</a><a href="docs.html" class=on>Docs</a><a href="download.html#changes">What's new</a></nav>
-  <button class="theme" type="button">Light mode</button>
-</div></header>
-<main><div class="wrap page-head"><h1>Documentation</h1><p>The same guides that ship with the engine.</p></div>
-<div class="wrap docs"><nav class="toc"><a href="#scripting">Writing scripts</a><a href="#renpy-features">Screens, images and more</a><a href="#plugins">Plugins</a><a href="#store-and-updates">The plugin store and updates</a><a href="download.html">Download</a></nav><div><section id="scripting" class="doc"><h2>Writing scripts</h2><p>Scripts are <code>.vns</code> text files in <code>scripts/</code>. The language is close to Ren'Py. Blocks are made with a
-line ending in <code>:</code> followed by lines indented 4 spaces. <code>#</code> starts a comment.</p>
-<h3>Characters and variables</h3>
-<pre class="script"><code>define mei = Character(&quot;Mei&quot;, color=&quot;#ff8fa3&quot;)        # image=&quot;mei&quot; by default
-define haru = Character(&quot;Haru&quot;)
+<!doctype html><html lang=en><head><meta charset=utf-8><meta content="width=device-width,initial-scale=1" name=viewport><title>CVNEngine+ documentation</title><meta content="CVNEngine+ is a free desktop engine for making visual novels, in the style of Ren'Py, with inventory, shops, maps and plugins built in." name=description><link href=assets/img/brand/favicon.ico rel=icon sizes=48x48><link href=assets/img/brand/favicon.svg rel=icon type=image/svg+xml><link href=assets/img/brand/apple-touch-icon.png rel=apple-touch-icon><link href=assets/style.css rel=stylesheet><script>try{(/theme=light/.test(location.search)||localStorage.getItem(`vn-theme`)===`light`)&&document.documentElement.classList.add(`light`)}catch{}try{(/intro=1/.test(location.search)||!localStorage.getItem(`cvn-intro-seen`)&&!matchMedia(`(prefers-reduced-motion: reduce)`).matches)&&document.documentElement.classList.add(`intro`)}catch{}</script></head><body><div aria-hidden=true id=intro><video playsinline preload=auto><source src=assets/video/intro.webm type=video/webm><source src=assets/video/intro.mp4 type=video/mp4></video><div class=lockup><img alt class=lock-mark src=assets/img/brand/mark.svg><img alt class=lock-name src=assets/img/brand/cvnengine-text-for-dark-bg.svg><span class=lock-sub>COVEX VISUAL NOVEL ENGINE</span></div><button class=intro-sound hidden type=button>Sound on</button></div><header class=top><div class=wrap><a aria-label=CVNEngine+ class=brand href=index.html><img alt id=navMark src=assets/img/brand/mark.svg><span id=navText><img alt=CVNEngine+ class=dark-only src=assets/img/brand/cvnengine-text-for-dark-bg.svg><img alt class=light-only src=assets/img/brand/cvnengine-text-for-light-bg.svg></span></a><nav class=nav><a href=download.html>Download</a><a href=plugins.html>Plugins</a><a class=on href=docs.html>Docs</a><a href=download.html#changes>What's new</a></nav><button class=theme type=button>Light mode</button></div></header><main><div class="wrap page-head"><h1>Documentation</h1><p>The same guides that ship with the engine.</p></div><div class="wrap docs"><nav class=toc><a href=#scripting>Writing scripts</a><a href=#renpy-features>Screens, images and more</a><a href=#plugins>Plugins</a><a href=#store-and-updates>The plugin store and updates</a><a href=download.html>Download</a></nav><div><section class=doc id=scripting><h2>Writing scripts</h2><p>Scripts are <code>.vns</code> text files in <code>scripts/</code>. The language is close to Ren'Py. Blocks are made with a line ending in <code>:</code> followed by lines indented 4 spaces. <code>#</code> starts a comment.</p><h3>Characters and variables</h3><pre class=script><code>define mei = Character("Mei", color="#ff8fa3")        # image="mei" by default
+define haru = Character("Haru")
 define max_trust = 10                                   # a constant
 
 default mei_mood = 0                                    # a saved variable
 default met_hanamura = False
-</code></pre>
-<p>Every variable must be declared with <code>default</code> before scripts change it. That is how typos such as
-<code>mei_mod</code> are caught. <code>money</code> always exists and starts at 0.</p>
-<h3>Dialogue</h3>
-<pre class="script"><code>&quot;Narration is a line in quotes.&quot;
-mei &quot;Mei says this.&quot;
-mei happy &quot;Mei's sprite switches to 'mei happy', then she says this.&quot;
-&quot;Old Woman&quot; &quot;A one-off speaker with no definition.&quot;
-mei &quot;You have [money] yen.&quot;               # [name] shows a variable
-</code></pre>
-<h3>Scenes and sprites</h3>
-<pre class="script"><code>scene bg market_night with fade           # new background, clears sprites
+</code></pre><p>Every variable must be declared with <code>default</code> before scripts change it. That is how typos such as <code>mei_mod</code> are caught. <code>money</code> always exists and starts at 0.</p><h3>Dialogue</h3><pre class=script><code>"Narration is a line in quotes."
+mei "Mei says this."
+mei happy "Mei's sprite switches to 'mei happy', then she says this."
+"Old Woman" "A one-off speaker with no definition."
+mei "You have [money] yen."               # [name] shows a variable
+</code></pre><h3>Scenes and sprites</h3><pre class=script><code>scene bg market_night with fade           # new background, clears sprites
 show mei happy at left with dissolve      # positions: left, center, right, farleft, farright
 show mei sad                              # same sprite, new expression
 hide mei with dissolve
 with fade
 pause 1.5                                 # wait 1.5 seconds (pause alone waits for a click)
-play music &quot;theme.ogg&quot;
-play sound &quot;door.wav&quot;
+play music "theme.ogg"
+play sound "door.wav"
 stop music
-</code></pre>
-<p>Image names come from files: <code>images/bg/market_night.png</code> → <code>bg market_night</code>,
-<code>images/mei/happy.png</code> → <code>mei happy</code>. Files named the Ren'Py way (<code>images/bg market_night.png</code>) work too.</p>
-<h3>Flow</h3>
-<pre class="script"><code>label start:                    # the game begins here
+</code></pre><p>Image names come from files: <code>images/bg/market_night.png</code> → <code>bg market_night</code>, <code>images/mei/happy.png</code> → <code>mei happy</code>. Files named the Ren'Py way (<code>images/bg market_night.png</code>) work too.</p><h3>Flow</h3><pre class=script><code>label start:                    # the game begins here
     jump market                 # go to a label
     call side_scene             # go, then come back at return
     return                      # back to the caller, or the end of the game
 
 label market:
     ...
-</code></pre>
-<p>Labels in one file run into each other (like Ren'Py). Reaching the end of a file returns.</p>
-<h3>Choices and conditions</h3>
-<pre class="script"><code>menu:
-    &quot;What do I say?&quot;                      # optional prompt shown in the text box
-    &quot;Tease her&quot;:
+</code></pre><p>Labels in one file run into each other (like Ren'Py). Reaching the end of a file returns.</p><h3>Choices and conditions</h3><pre class=script><code>menu:
+    "What do I say?"                      # optional prompt shown in the text box
+    "Tease her":
         set mei_mood -= 1
-    &quot;Be honest&quot; if met_hanamura:          # hidden unless the condition is true
-        mei_mood += 1                     # &quot;set&quot; is optional
-    &quot;Say nothing&quot;:
+    "Be honest" if met_hanamura:          # hidden unless the condition is true
+        mei_mood += 1                     # "set" is optional
+    "Say nothing":
         pass
 
-if mei_mood &gt; 0 and has(&quot;scarf&quot;):
-    mei &quot;Thank you!&quot;
-elif money &gt;= 500:
-    &quot;I could still buy something.&quot;
+if mei_mood > 0 and has("scarf"):
+    mei "Thank you!"
+elif money >= 500:
+    "I could still buy something."
 else:
-    &quot;Nothing to give.&quot;
-</code></pre>
-<p>Conditions use: numbers, "text", True/False, <code>and</code>, <code>or</code>, <code>not</code>, <code>== != &lt; &lt;= &gt; &gt;=</code>, <code>+ - * / %</code>, <code>in</code>.</p>
-<h3>Inventory, money and shops</h3>
-<pre class="script"><code>money += 1000
+    "Nothing to give."
+</code></pre><p>Conditions use: numbers, "text", True/False, <code>and</code>, <code>or</code>, <code>not</code>, <code>== != &lt; &lt;= > >=</code>, <code>+ - * / %</code>, <code>in</code>.</p><h3>Inventory, money and shops</h3><pre class=script><code>money += 1000
 give shopping_list            # add an item (items are listed in data/items.yaml)
 give mikan 3
 take mikan
 buy snow_globe                # pays the price from items.yaml; use price=500 to override
 shop bakery                   # opens the shop screen (data/shops.yaml)
 inventory                     # opens the bag screen
-</code></pre>
-<p>Checks you can use anywhere:</p>
-<table>
-<thead>
-<tr>
-<th>Check</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>has("scarf")</code></td>
-<td>the player has at least one</td>
-</tr>
-<tr>
-<td><code>count("mikan")</code></td>
-<td>how many</td>
-</tr>
-<tr>
-<td><code>count(tag="gift")</code></td>
-<td>how many items with that tag</td>
-</tr>
-<tr>
-<td><code>item("scarf").price</code></td>
-<td>data from items.yaml (<code>.name</code>, <code>.price</code>, <code>.tags</code>, <code>.description</code>)</td>
-</tr>
-<tr>
-<td><code>bought("scarf")</code></td>
-<td>bought at some point</td>
-</tr>
-<tr>
-<td><code>flag("met_hanamura")</code></td>
-<td>the variable is true</td>
-</tr>
-<tr>
-<td><code>visited("park")</code></td>
-<td>the map area was visited</td>
-</tr>
-<tr>
-<td><code>clicked("snow_globe")</code></td>
-<td>the hotspot was clicked</td>
-</tr>
-<tr>
-<td><code>db("npc.hanamura.trust")</code></td>
-<td>a value from any data/*.yaml file</td>
-</tr>
-<tr>
-<td><code>len(x)</code>, <code>str(x)</code>, <code>int(x)</code></td>
-<td>helpers</td>
-</tr>
-</tbody>
-</table>
-<h3>The town map</h3>
-<pre class="script"><code>map town goal market
-</code></pre>
-<p><code>data/maps.yaml</code> lists the areas. Each area has a mask image (opaque where the area is drawn), the
-label it goes to, and optionally <code>when:</code> (a condition that unlocks it). Areas light up on hover; nothing
-else is drawn on the map. Clicking the goal area jumps to its label. Clicking any other unlocked area
-plays its label as a side trip and comes back to the map when that label returns. Without <code>goal</code>, every
-area jumps.</p>
-<h3>Hotspots</h3>
-<pre class="script"><code>scene bg strange_stall
-hotspot snow_globe &quot;A snow globe with a tiny shrine inside.&quot;
-&quot;I pick it up.&quot;
-</code></pre>
-<p>Draw the item into the background, then add <code>images/hotspots/snow_globe.png</code>: a full-screen PNG that
-is opaque only where the item is (any colour: only its shape is used). The item lights up on hover (the text shows while hovering) and the
-story waits until it's clicked.</p>
-<h3>Checking</h3>
-<pre class="script"><code>dotnet run --project tools/VnEngine.Cli -- check path/to/game
-</code></pre>
-<p>Example output:</p>
-<pre class="script"><code>error: scripts/chapter1.vns:30 unknown item 'snow_glob' (did you mean 'snow_globe'?) (items are listed in data/items.yaml)
-error: scripts/chapter1.vns:14 unknown expression &quot;grumpy&quot; for mei (found: happy, neutral, pout, sad, surprised)
-</code></pre></section><hr class=rule><section id="renpy-features" class="doc"><h2>Screens, images and more</h2><p>Scripts can be <code>.vns</code> or <code>.rpy</code> files in <code>scripts/</code>. A Ren'Py scene using the features below runs unchanged
-(see <code>samples/parity-scene</code>).</p>
-<h3>Images and staging</h3>
-<pre class="script"><code>image potion = Composite((200, 260), (0, 0), Solid(&quot;#6a3fb0&quot;, xsize=200, ysize=260))
+</code></pre><p>Checks you can use anywhere:</p><table><thead><tr><th>Check</th><th>Meaning</th></tr></thead><tbody><tr><td><code>has("scarf")</code></td><td>the player has at least one</td></tr><tr><td><code>count("mikan")</code></td><td>how many</td></tr><tr><td><code>count(tag="gift")</code></td><td>how many items with that tag</td></tr><tr><td><code>item("scarf").price</code></td><td>data from items.yaml (<code>.name</code>, <code>.price</code>, <code>.tags</code>, <code>.description</code>)</td></tr><tr><td><code>bought("scarf")</code></td><td>bought at some point</td></tr><tr><td><code>flag("met_hanamura")</code></td><td>the variable is true</td></tr><tr><td><code>visited("park")</code></td><td>the map area was visited</td></tr><tr><td><code>clicked("snow_globe")</code></td><td>the hotspot was clicked</td></tr><tr><td><code>db("npc.hanamura.trust")</code></td><td>a value from any data/*.yaml file</td></tr><tr><td><code>len(x)</code>, <code>str(x)</code>, <code>int(x)</code></td><td>helpers</td></tr></tbody></table><h3>The town map</h3><pre class=script><code>map town goal market
+</code></pre><p><code>data/maps.yaml</code> lists the areas. Each area has a mask image (opaque where the area is drawn), the label it goes to, and optionally <code>when:</code> (a condition that unlocks it). Areas light up on hover; nothing else is drawn on the map. Clicking the goal area jumps to its label. Clicking any other unlocked area plays its label as a side trip and comes back to the map when that label returns. Without <code>goal</code>, every area jumps.</p><h3>Hotspots</h3><pre class=script><code>scene bg strange_stall
+hotspot snow_globe "A snow globe with a tiny shrine inside."
+"I pick it up."
+</code></pre><p>Draw the item into the background, then add <code>images/hotspots/snow_globe.png</code>: a full-screen PNG that is opaque only where the item is (any colour: only its shape is used). The item lights up on hover (the text shows while hovering) and the story waits until it's clicked.</p><h3>Checking</h3><pre class=script><code>dotnet run --project tools/CVNEngine.Cli -- check path/to/game
+</code></pre><p>Example output:</p><pre class=script><code>error: scripts/chapter1.vns:30 unknown item 'snow_glob' (did you mean 'snow_globe'?) (items are listed in data/items.yaml)
+error: scripts/chapter1.vns:14 unknown expression "grumpy" for mei (found: happy, neutral, pout, sad, surprised)
+</code></pre></section><hr class=rule><section class=doc id=renpy-features><h2>Screens, images and more</h2><p>Scripts can be <code>.vns</code> or <code>.rpy</code> files in <code>scripts/</code>. A Ren'Py scene using the features below runs unchanged (see <code>samples/parity-scene</code>).</p><h3>Images and staging</h3><pre class=script><code>image potion = Composite((200, 260), (0, 0), Solid("#6a3fb0", xsize=200, ysize=260))
 image sparkle:
-    Solid(&quot;#ffd36a&quot;, xsize=40, ysize=40)
+    Solid("#ffd36a", xsize=40, ysize=40)
     linear 1.0 rotate 90
     repeat
 show mei happy at left, bob as mei2 behind akiko zorder 2 onlayer master with dissolve
-show expression &quot;images/cg/1.png&quot; as cg
+show expression "images/cg/1.png" as cg
 show potion:
     linear 0.5 zoom 0.0
-</code></pre>
-<p>Files in <code>images/</code> are found by name like Ren'Py (<code>images/mei/happy.png</code> is <code>mei happy</code>).</p>
-<h3>ATL and transforms</h3>
-<p><code>transform name(params):</code> with properties (xpos, xalign, xanchor, offsets, zoom, rotate, alpha, crop, size...),
-warpers (linear, ease, easein, easeout...), pause, repeat, block, parallel, choice, contains, <code>on show/hide/replace</code>.
-<code>at Transform(xalign=0.5, zoom=2)</code> works inline.</p>
-<h3>Transitions</h3>
-<p>fade, dissolve, pixellate, move, ease, wipe/slide/slideaway/push (left/right/up/down), irisin/irisout,
-blinds, squares, movein/moveout/easein/easeout (sides), zoomin/zoomout, vpunch/hpunch, plus
-Dissolve(), Fade(), Pixellate(), ImageDissolve(), MoveTransition(), Pause().</p>
-<h3>Text</h3>
-<p>Tags: {b} {i} {u} {s} {plain} {color=} {size=+/-/*} {font=} {alpha=} {k=} {outlinecolor=} {a=jump:/call:/https:}
-{image=} {space=} {vspace=} {w} {w=1} {p} {nw} {fast} {cps=} {done} {#comment}. <code>extend "more"</code> adds to the last line.</p>
-<h3>Audio</h3>
-<p><code>play music theme fadein 1.0 fadeout 1.0 volume 0.5 if_changed</code>, <code>queue music ["a.ogg", "b.ogg"]</code>,
-<code>stop music fadeout 1.0</code>, <code>play sound</code>, <code>play audio</code> (overlapping), <code>voice "line.ogg"</code>, <code>voice sustain</code>,
-<code>"&lt;from 5 to 10 loop 2&gt;song.ogg"</code>, <code>define audio.theme = "audio/theme.ogg"</code>, bare names find <code>audio/name.ogg</code>.
-Own channels: <code>$ renpy.music.register_channel("rain", "sfx", True)</code>. Formats: OGG, MP3, WAV.</p>
-<h3>Game code (instead of Python)</h3>
-<p>Put C# files in the game's <code>code/</code> folder. They compile when the game loads (and on F5).</p>
-<pre class="script"><code>public static class Bag
+</code></pre><p>Files in <code>images/</code> are found by name like Ren'Py (<code>images/mei/happy.png</code> is <code>mei happy</code>).</p><h3>ATL and transforms</h3><p><code>transform name(params):</code> with properties (xpos, xalign, xanchor, offsets, zoom, rotate, alpha, crop, size...), warpers (linear, ease, easein, easeout...), pause, repeat, block, parallel, choice, contains, <code>on show/hide/replace</code>. <code>at Transform(xalign=0.5, zoom=2)</code> works inline.</p><h3>Transitions</h3><p>fade, dissolve, pixellate, move, ease, wipe/slide/slideaway/push (left/right/up/down), irisin/irisout, blinds, squares, movein/moveout/easein/easeout (sides), zoomin/zoomout, vpunch/hpunch, plus Dissolve(), Fade(), Pixellate(), ImageDissolve(), MoveTransition(), Pause().</p><h3>Text</h3><p>Tags: {b} {i} {u} {s} {plain} {color=} {size=+/-/*} {font=} {alpha=} {k=} {outlinecolor=} {a=jump:/call:/https:} {image=} {space=} {vspace=} {w} {w=1} {p} {nw} {fast} {cps=} {done} {#comment}. <code>extend "more"</code> adds to the last line.</p><h3>Audio</h3><p><code>play music theme fadein 1.0 fadeout 1.0 volume 0.5 if_changed</code>, <code>queue music ["a.ogg", "b.ogg"]</code>, <code>stop music fadeout 1.0</code>, <code>play sound</code>, <code>play audio</code> (overlapping), <code>voice "line.ogg"</code>, <code>voice sustain</code>, <code>"&lt;from 5 to 10 loop 2>song.ogg"</code>, <code>define audio.theme = "audio/theme.ogg"</code>, bare names find <code>audio/name.ogg</code>. Own channels: <code>$ renpy.music.register_channel("rain", "sfx", True)</code>. Formats: OGG, MP3, WAV.</p><h3>Game code (instead of Python)</h3><p>Put C# files in the game's <code>code/</code> folder. They compile when the game loads (and on F5).</p><pre class=script><code>public static class Bag
 {
-    public static void Add(string item, int count = 1) =&gt; Game.Give(item, count);
-    public static bool Has(string item) =&gt; Game.Count(item) &gt; 0;
+    public static void Add(string item, int count = 1) => Game.Give(item, count);
+    public static bool Has(string item) => Game.Count(item) > 0;
 }
 public class Reputation : GameCode
 {
     public override void Register(PluginRegistry r)
     {
-        r.DeclareVariable(&quot;reputation&quot;, 0);
-        r.AddCommand(&quot;rep&quot;, (c, a) =&gt; c.Add(&quot;reputation&quot;, a.Number(0)));   // `rep 5` in scripts
+        r.DeclareVariable("reputation", 0);
+        r.AddCommand("rep", (c, a) => c.Add("reputation", a.Number(0)));   // `rep 5` in scripts
     }
     public override void OnLabel(string label) { }
 }
-</code></pre>
-<p>In scripts: <code>$ Bag.Add("potion")</code>, <code>if Bag.Has("potion"):</code>, <code>rep 5</code>, <code>$ x += 1</code>.
-<code>Game</code> gives Get/Set variables, Give/Take/Count items, Database, Jump/Call, Do("show mei at left"),
-Show/Hide/Play/Stop, Notify, rollback-safe Random/RandInt/Choice.
-Also: renpy.random.randint/choice/random, renpy.notify, renpy.jump/call, renpy.show/hide, renpy.music.*.</p>
-<h3>Screens</h3>
-<p>Ren'Py's screen language, in the same files as the story:</p>
-<pre class="script"><code>screen hud():
+</code></pre><p>In scripts: <code>$ Bag.Add("potion")</code>, <code>if Bag.Has("potion"):</code>, <code>rep 5</code>, <code>$ x += 1</code>. <code>Game</code> gives Get/Set variables, Give/Take/Count items, Database, Jump/Call, Do("show mei at left"), Show/Hide/Play/Stop, Notify, rollback-safe Random/RandInt/Choice. Also: renpy.random.randint/choice/random, renpy.notify, renpy.jump/call, renpy.show/hide, renpy.music.*.</p><h3>Screens</h3><p>Ren'Py's screen language, in the same files as the story:</p><pre class=script><code>screen hud():
     zorder 10
     imagebutton:
-        idle &quot;images/items/bag.png&quot;
-        hover_glow True            # soft outline glow on hover (or a colour: hover_glow &quot;#9fd4ff&quot;)
+        idle "images/items/bag.png"
+        hover_glow True            # soft outline glow on hover (or a colour: hover_glow "#9fd4ff")
         focus_mask True            # only the item's visible pixels are clickable
         xpos 1860 ypos 30 xanchor 1.0
-        tooltip &quot;Bag&quot;
-        action ToggleScreen(&quot;bag&quot;)
+        tooltip "Bag"
+        action ToggleScreen("bag")
 
 screen bag():
     modal True
-    style_prefix &quot;bag&quot;
+    style_prefix "bag"
     default picked = None
     frame:
         align (0.5, 0.5)
         has vbox
-        label &quot;Bag&quot;
+        label "Bag"
         for it in inventory_items():
-            textbutton &quot;[it.name] x[it.count]&quot; action SetScreenVariable(&quot;picked&quot;, it.id)
-        bar value VariableValue(&quot;volume&quot;, 100)
-        textbutton &quot;Close&quot; action Hide(&quot;bag&quot;)
-</code></pre>
-<p>Story: <code>show screen hud</code>, <code>hide screen hud with dissolve</code>, <code>call screen shelf</code> (waits; <code>Return(x)</code> puts x in <code>_return</code>).</p>
-<p>Displayables: text, textbutton, imagebutton (idle/hover/selected_*/insensitive, <code>auto "x_%s.png"</code>), button, add/image,
-frame, window, vbox, hbox, fixed, grid, null, bar, vbar, viewport (mousewheel, scrollbars), key, timer, label,
-input, imagemap + hotspot, mousearea. Control: if/elif/else, for (with enumerate/range), default, <code>$</code>, use, has.
-Properties: pos/anchor/align/xycenter/offset, xysize/xfill/maximum/minimum/area, padding/margin/spacing,
-background/foreground (colour, image or <code>Frame("box.png", 20, 20)</code>), size/color/font/bold/italic/outlines/text_align,
-state prefixes idle_/hover_/selected_/insensitive_, <code>text_</code> props on textbutton, <code>at</code> transforms
-(<code>on hover</code>/<code>on idle</code> work), sensitive, selected, hovered/unhovered, alternate (right click), tooltip + GetTooltip().
-Glow extras: glow_color, glow_size, hover_brightness.</p>
-<p>Actions: Jump, Call, Return, Show, Hide, ToggleScreen, SetVariable, ToggleVariable, SetScreenVariable,
-ToggleScreenVariable, SetLocalVariable, SetDict, AddToSet, RemoveFromSet, Notify, Play, Queue, Stop,
-Function(Bag.Add, "potion"), If(cond, a, b), NullAction, Give/Take (items), ShowMenu("save"/"load"/"preferences"/"history"),
-MainMenu, Quit, Rollback, Skip, Preference("auto-forward", "toggle") and volume bars, QuickSave, QuickLoad,
-FileSave(n), FileLoad(n), HideInterface, Start, OpenURL. Values: VariableValue, ScreenVariableValue, StaticValue,
-DictValue, VariableInputValue, ScreenVariableInputValue. A list of actions runs in order.</p>
-<p>Styles: <code>style name is parent:</code> with properties; <code>style_prefix "nav"</code> makes buttons use <code>nav_button</code> and
-<code>nav_button_text</code>, falling back to <code>button</code> / <code>button_text</code> like Ren'Py.</p>
-<p>Your own GUI: define <code>screen say(who, what)</code> (with <code>text what id "what"</code>), <code>screen choice(items)</code>
-(<code>i.caption</code>, <code>i.action</code>), <code>screen main_menu()</code> and <code>screen quick_menu()</code> and they replace the built-in ones.
-See <code>samples/screens-test</code> and <code>samples/custom-gui-test</code>.
-C#: <code>Game.ShowScreen("bag")</code>, <code>Game.HideScreen("bag")</code>, <code>Game.ScreenShowing("bag")</code>.
-Not yet: showif, transclude, side layouts, drag and drop, custom save/load/preferences screens (built-in ones are used).</p>
-<h3>The gui/ folder (like Ren'Py)</h3>
-<p>Drop your own art into <code>game/gui/</code> using Ren'Py's file names and the engine picks it up, no code needed:</p>
-<table>
-<thead>
-<tr>
-<th>File</th>
-<th>Used for</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>gui/textbox.png</code></td>
-<td>dialogue box (bottom of screen, centred)</td>
-</tr>
-<tr>
-<td><code>gui/namebox.png</code></td>
-<td>speaker name box (9-slice, 12px border)</td>
-</tr>
-<tr>
-<td><code>gui/button/choice_idle_background.png</code></td>
-<td>choice buttons (9-slice, 16px border)</td>
-</tr>
-<tr>
-<td><code>gui/button/choice_hover_background.png</code></td>
-<td>choice buttons when hovered</td>
-</tr>
-<tr>
-<td><code>gui/main_menu.png</code></td>
-<td>title screen background (if the game sets none)</td>
-</tr>
-<tr>
-<td><code>gui/overlay/main_menu.png</code></td>
-<td>overlay drawn over the title background</td>
-</tr>
-<tr>
-<td><code>gui/game_menu.png</code></td>
-<td>background of Save/Load/Preferences/History in game</td>
-</tr>
-</tbody>
-</table>
-<p>Missing files fall back to the built-in look. For full control, define <code>screen say</code>, <code>screen choice</code>, <code>screen main_menu</code> or <code>screen quick_menu</code> and yours replaces the built-in one. <code>gui.rpy</code>-style <code>define gui.*</code> variables are not read yet.</p>
-<h3>Custom bag / inventory screen</h3>
-<p>Define <code>screen inventory</code> (or <code>screen bag</code>) and it replaces the built-in bag. It opens from the quick menu's Bag link, from <code>ShowMenu("inventory")</code>, or from <code>show screen inventory</code>. Use your own art: a background with <code>add "gui/bag_bg.png"</code>, items from <code>inventory_items()</code> (each has id, name, count, price, icon, description, tags; icons come from <code>data/items.yaml</code>), and <code>imagebutton</code> with <code>hover_glow True</code> for the slots.</p>
-<pre class="script"><code>screen inventory():
+            textbutton "[it.name] x[it.count]" action SetScreenVariable("picked", it.id)
+        bar value VariableValue("volume", 100)
+        textbutton "Close" action Hide("bag")
+</code></pre><p>Story: <code>show screen hud</code>, <code>hide screen hud with dissolve</code>, <code>call screen shelf</code> (waits; <code>Return(x)</code> puts x in <code>_return</code>).</p><p>Displayables: text, textbutton, imagebutton (idle/hover/selected_*/insensitive, <code>auto "x_%s.png"</code>), button, add/image, frame, window, vbox, hbox, fixed, grid, null, bar, vbar, viewport (mousewheel, scrollbars), key, timer, label, input, imagemap + hotspot, mousearea. Control: if/elif/else, for (with enumerate/range), default, <code>$</code>, use, has. Properties: pos/anchor/align/xycenter/offset, xysize/xfill/maximum/minimum/area, padding/margin/spacing, background/foreground (colour, image or <code>Frame("box.png", 20, 20)</code>), size/color/font/bold/italic/outlines/text_align, state prefixes idle_/hover_/selected_/insensitive_, <code>text_</code> props on textbutton, <code>at</code> transforms (<code>on hover</code>/<code>on idle</code> work), sensitive, selected, hovered/unhovered, alternate (right click), tooltip + GetTooltip(). Glow extras: glow_color, glow_size, hover_brightness.</p><p>Actions: Jump, Call, Return, Show, Hide, ToggleScreen, SetVariable, ToggleVariable, SetScreenVariable, ToggleScreenVariable, SetLocalVariable, SetDict, AddToSet, RemoveFromSet, Notify, Play, Queue, Stop, Function(Bag.Add, "potion"), If(cond, a, b), NullAction, Give/Take (items), ShowMenu("save"/"load"/"preferences"/"history"), MainMenu, Quit, Rollback, Skip, Preference("auto-forward", "toggle") and volume bars, QuickSave, QuickLoad, FileSave(n), FileLoad(n), HideInterface, Start, OpenURL. Values: VariableValue, ScreenVariableValue, StaticValue, DictValue, VariableInputValue, ScreenVariableInputValue. A list of actions runs in order.</p><p>Styles: <code>style name is parent:</code> with properties; <code>style_prefix "nav"</code> makes buttons use <code>nav_button</code> and <code>nav_button_text</code>, falling back to <code>button</code> / <code>button_text</code> like Ren'Py.</p><p>Your own GUI: define <code>screen say(who, what)</code> (with <code>text what id "what"</code>), <code>screen choice(items)</code> (<code>i.caption</code>, <code>i.action</code>), <code>screen main_menu()</code> and <code>screen quick_menu()</code> and they replace the built-in ones. See <code>samples/screens-test</code> and <code>samples/custom-gui-test</code>. C#: <code>Game.ShowScreen("bag")</code>, <code>Game.HideScreen("bag")</code>, <code>Game.ScreenShowing("bag")</code>. Not yet: showif, transclude, side layouts, drag and drop, custom save/load/preferences screens (built-in ones are used).</p><h3>The gui/ folder (like Ren'Py)</h3><p>Drop your own art into <code>game/gui/</code> using Ren'Py's file names and the engine picks it up, no code needed:</p><table><thead><tr><th>File</th><th>Used for</th></tr></thead><tbody><tr><td><code>gui/textbox.png</code></td><td>dialogue box (bottom of screen, centred)</td></tr><tr><td><code>gui/namebox.png</code></td><td>speaker name box (9-slice, 12px border)</td></tr><tr><td><code>gui/button/choice_idle_background.png</code></td><td>choice buttons (9-slice, 16px border)</td></tr><tr><td><code>gui/button/choice_hover_background.png</code></td><td>choice buttons when hovered</td></tr><tr><td><code>gui/main_menu.png</code></td><td>title screen background (if the game sets none)</td></tr><tr><td><code>gui/overlay/main_menu.png</code></td><td>overlay drawn over the title background</td></tr><tr><td><code>gui/game_menu.png</code></td><td>background of Save/Load/Preferences/History in game</td></tr></tbody></table><p>Missing files fall back to the built-in look. For full control, define <code>screen say</code>, <code>screen choice</code>, <code>screen main_menu</code> or <code>screen quick_menu</code> and yours replaces the built-in one. <code>gui.rpy</code>-style <code>define gui.*</code> variables are not read yet.</p><h3>Custom bag / inventory screen</h3><p>Define <code>screen inventory</code> (or <code>screen bag</code>) and it replaces the built-in bag. It opens from the quick menu's Bag link, from <code>ShowMenu("inventory")</code>, or from <code>show screen inventory</code>. Use your own art: a background with <code>add "gui/bag_bg.png"</code>, items from <code>inventory_items()</code> (each has id, name, count, price, icon, description, tags; icons come from <code>data/items.yaml</code>), and <code>imagebutton</code> with <code>hover_glow True</code> for the slots.</p><pre class=script><code>screen inventory():
     modal True
-    add &quot;gui/bag_bg.png&quot;
+    add "gui/bag_bg.png"
     grid 4 3:
         xpos 300 ypos 200 spacing 20
         for item in inventory_items():
-            imagebutton idle item.icon hover_glow True action [SetVariable(&quot;picked&quot;, item.id), Return()] tooltip item.name
-    textbutton &quot;Close&quot; action Hide(&quot;inventory&quot;)
-</code></pre>
-<h3>Custom game menus (save, load, preferences, history, pause)</h3>
-<p>Every menu can be replaced with your own screen, using Ren'Py's names:</p>
-<table>
-<thead>
-<tr>
-<th>Screen</th>
-<th>Opens from</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>screen save()</code> / <code>screen load()</code></td>
-<td>Save/Load links, <code>ShowMenu("save")</code>, <code>ShowMenu("load")</code></td>
-</tr>
-<tr>
-<td><code>screen preferences()</code></td>
-<td>Prefs link, <code>ShowMenu("preferences")</code></td>
-</tr>
-<tr>
-<td><code>screen history()</code></td>
-<td>History link, <code>ShowMenu("history")</code>; loop over <code>_history_list</code> (<code>h.who</code>, <code>h.what</code>, <code>h.color</code>)</td>
-</tr>
-<tr>
-<td>any screen, e.g. <code>screen pause()</code></td>
-<td>Esc / right-click, with <code>define _game_menu_screen = "pause"</code> (default: the save screen)</td>
-</tr>
-<tr>
-<td><code>screen main_menu()</code>, <code>say</code>, <code>choice</code>, <code>quick_menu</code>, <code>inventory</code></td>
-<td>see above</td>
-</tr>
-</tbody>
-</table>
-<p>Save/load helpers (Ren'Py names): <code>FileAction(i)</code> (saves on the save screen, loads on the load screen), <code>FileSave</code>, <code>FileLoad</code>, <code>FileDelete</code>, <code>FilePage(n)</code>, <code>FilePageNext(max=5)</code>, <code>FilePagePrevious()</code>, <code>FileLoadable(i)</code>, <code>FileTime(i, format="%b %d, %H:%M", empty="")</code>, <code>FileScreenshot(i)</code>, <code>FileSaveName(i)</code>, <code>FilePageName()</code>, <code>FileCurrentPage()</code>, <code>FileSlotName(i, 6)</code>. Slots are named "page-slot" like Ren'Py ("1-3", "quick-1"). See samples/custom-gui-test/scripts/menus.rpy for a complete set.</p>
-<h3>showif</h3>
-<p><code>showif cond:</code> (with <code>elif</code>/<code>else</code>) works like <code>if</code>, but children get ATL events: <code>on appear</code> (shown when the screen opens), <code>on show</code> (condition became true) and <code>on hide</code> (condition became false; the child plays it, then disappears and can't be clicked meanwhile).</p>
-<h3>Drag and drop</h3>
-<p>Ren'Py's <code>draggroup</code> and <code>drag</code>. Properties: <code>drag_name</code>, <code>child</code> (or <code>idle_child</code>/<code>hover_child</code>, or put displayables inside), <code>draggable</code>, <code>droppable</code>, <code>drag_raise</code> (default on), <code>mouse_drop</code>, <code>clicked</code>, <code>dragged</code>, <code>dropped</code>, plus <code>hover_glow</code> and <code>focus_mask</code> like imagebuttons.
-- <code>dragged</code> is called with <code>(drags, drop)</code>, <code>dropped</code> with <code>(drop, drags)</code>. Each is a dict with <code>drag_name</code>, <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code>; <code>drop</code> is None if released over nothing.
-- The callback is a C# function from <code>code/</code> (instead of Python), like <code>dragged Drops.OnItemDropped</code>. If it returns something, a <code>call screen</code> ends with it in <code>_return</code>. It can also be an action list, which runs when dropped on a target.
-- Extra: <code>drag_snap_back True</code> sends the drag back to where it was picked up if it isn't dropped on a target.
-See samples/drag-test.</p>
-<h3>Finished-game features</h3>
-<ul>
-<li><strong>Splash screen:</strong> <code>label splashscreen:</code> runs before the main menu, like Ren'Py. Esc or a click skips it. <code>return</code> ends it.</li>
-<li><strong>Main menu music:</strong> <code>define config.main_menu_music = "audio/theme.ogg"</code>.</li>
-<li><strong>Auto-save:</strong> on every choice menu and when leaving to the main menu / quitting. Saves go on the <code>A</code> page (<code>auto-1</code> is the newest). <code>define config.has_autosave = False</code> turns it off; <code>define config.autosave_slots = 6</code> sets how many are kept.</li>
-<li><strong>Save pages:</strong> the built-in save/load screens have <code>&lt; A Q 1 … 9 &gt;</code> page links (auto, quick, numbered).</li>
-<li><strong>"Are you sure?" confirms:</strong> overwriting a save, loading during play, deleting a save, Main Menu and Quit all ask first. Enter = Yes, Esc / right-click = No.
-  Replace the box with your own <code>screen confirm(message, yes_action, no_action):</code> exactly like Ren'Py (see <code>samples/custom-gui-test/scripts/menus.rpy</code>).</li>
-<li><strong><code>show text "Words" at truecenter</code></strong> and the built-in <code>black</code> / <code>white</code> images, as in Ren'Py.</li>
-<li><strong>Name entry:</strong> <code>$ player_name = renpy.input("What's your name?", default="Mei", length=12)</code> (also <code>allow=</code>, <code>exclude=</code>, <code>mask=</code>). The answer is trimmed, like Ren'Py. The built-in box uses the text box band; a game's own <code>screen input(prompt):</code> with <code>input id "input"</code> replaces it. While typing, H / A / Tab are letters, not shortcuts.</li>
-<li><strong>Notifications:</strong> <code>$ renpy.notify("Saved!")</code> or the <code>Notify("...")</code> action. Built-in: a band at the top left that fades in and out, like Ren'Py's. A game's own <code>screen notify(message):</code> replaces it (<code>timer 3.25 action Hide("notify")</code> works). Quick saves say "Quick save complete."</li>
-<li><strong>Interpolation flags:</strong> <code>[name!u]</code> upper case, <code>!l</code> lower, <code>!c</code> capitalised, <code>!q</code> quotes text tags, <code>!t</code> translates.</li>
-<li><strong>Side images:</strong> <code>define e = Character("Eileen", image="eileen")</code> plus files like <code>images/side/eileen.png</code> and <code>images/side/eileen happy.png</code> (or <code>image side eileen happy = "..."</code>). <code>e happy "Hi!"</code> shows the best match at the bottom left of the text box and remembers the expression for later lines. In a custom say screen use <code>add SideImage() xalign 0.0 yalign 1.0</code>, as in Ren'Py.</li>
-<li><strong>Layered images:</strong> Ren'Py's <code>layeredimage</code> with <code>always</code>, <code>group</code> (<code>auto</code>, <code>multiple</code>), <code>attribute</code> (<code>default</code>, <code>null</code>, an image, <code>if_all</code> / <code>if_any</code> / <code>if_not</code>) and <code>if / elif / else</code> layers. Images without a name use Ren'Py's names: <code>mei_outfit_coat</code>, <code>mei_blush</code>. <code>show mei coat</code> swaps within the group and keeps the rest; <code>show mei -blush</code> removes one; <code>m happy "..."</code> works too. Groups and attributes also take <code>variant "x"</code>, <code>prefix "x"</code> and <code>at transform</code> (the layer's transform is used at its settled pose; an animated ATL <code>at</code> doesn't animate inside a layered image yet). Image names follow Ren'Py: name, group (left out for <code>multiple</code> groups), variant, attribute. See <code>samples/layered-test</code>.</li>
-<li><strong>NVL mode:</strong> <code>define n = Character("Mei", kind=nvl)</code> (and <code>define narrator = Character(None, kind=nvl)</code> for NVL narration). Lines stack in a full-screen window, names on the left, until <code>nvl clear</code>. <code>define menu = nvl_menu</code> puts choices in the window. <code>gui/nvl.png</code> replaces the window background; a game's own <code>screen nvl(dialogue, items=None):</code> replaces the layout (each entry has who, what, who_id, what_id, like Ren'Py). See <code>samples/nvl-test</code>.</li>
-<li><strong>window show / window hide / window auto</strong> (with optional <code>with</code> transition): <code>window show</code> keeps the empty text box up during pauses and scene changes.</li>
-<li><strong>Keyboard and gamepad:</strong> arrow keys (or d-pad / left stick) move between buttons on every screen, built-in or custom, and Enter (or A) presses the one in focus, like Ren'Py. Moving the mouse hands control back to it. Gamepad: B / Start = game menu (or No), LB = roll back, RB = advance, RT held = skip, Y = hide the text box. Arrow keys along a focused bar move it, as in Ren'Py.</li>
-<li><strong>Translations (Ren'Py style):</strong> the launcher's <strong>Generate Translations</strong> link (or <code>Game &lt;folder&gt; --translate french</code>) writes <code>tl/french/*.rpy</code> with a <code>translate french &lt;id&gt;:</code> block for every line and a <code>translate french strings:</code> block (old / new) for menu choices, screen text, <code>_()</code> strings and the engine's own labels. Run it again after adding lines: only new ones are added. Pick the language with the <code>Language("french")</code> action (<code>Language(None)</code> = the original), or a default with <code>define config.language = "french"</code>; the choice is remembered.</li>
-<li><strong>Furigana / ruby text:</strong> <code>{rb}東京{/rb}{rt}とうきょう{/rt}</code>, like Ren'Py. Japanese text needs a font that has the characters (<code>{font=fonts/yourfont.ttf}</code> or a game font).</li>
-</ul></section><hr class=rule><section id="plugins" class="doc"><h2>Plugins</h2><p>A plugin adds new script statements, new checks for conditions and new saved variables. Inventory,
-money, shops and the map are built in; use plugins for everything else (reputation, affection meters,
-quests, a phone, a calendar...).</p>
-<h3>Example</h3>
-<pre class="script"><code>using VnEngine.Plugins;
+            imagebutton idle item.icon hover_glow True action [SetVariable("picked", item.id), Return()] tooltip item.name
+    textbutton "Close" action Hide("inventory")
+</code></pre><h3>Custom game menus (save, load, preferences, history, pause)</h3><p>Every menu can be replaced with your own screen, using Ren'Py's names:</p><table><thead><tr><th>Screen</th><th>Opens from</th></tr></thead><tbody><tr><td><code>screen save()</code> / <code>screen load()</code></td><td>Save/Load links, <code>ShowMenu("save")</code>, <code>ShowMenu("load")</code></td></tr><tr><td><code>screen preferences()</code></td><td>Prefs link, <code>ShowMenu("preferences")</code></td></tr><tr><td><code>screen history()</code></td><td>History link, <code>ShowMenu("history")</code>; loop over <code>_history_list</code> (<code>h.who</code>, <code>h.what</code>, <code>h.color</code>)</td></tr><tr><td>any screen, e.g. <code>screen pause()</code></td><td>Esc / right-click, with <code>define _game_menu_screen = "pause"</code> (default: the save screen)</td></tr><tr><td><code>screen main_menu()</code>, <code>say</code>, <code>choice</code>, <code>quick_menu</code>, <code>inventory</code></td><td>see above</td></tr></tbody></table><p>Save/load helpers (Ren'Py names): <code>FileAction(i)</code> (saves on the save screen, loads on the load screen), <code>FileSave</code>, <code>FileLoad</code>, <code>FileDelete</code>, <code>FilePage(n)</code>, <code>FilePageNext(max=5)</code>, <code>FilePagePrevious()</code>, <code>FileLoadable(i)</code>, <code>FileTime(i, format="%b %d, %H:%M", empty="")</code>, <code>FileScreenshot(i)</code>, <code>FileSaveName(i)</code>, <code>FilePageName()</code>, <code>FileCurrentPage()</code>, <code>FileSlotName(i, 6)</code>. Slots are named "page-slot" like Ren'Py ("1-3", "quick-1"). See samples/custom-gui-test/scripts/menus.rpy for a complete set.</p><h3>showif</h3><p><code>showif cond:</code> (with <code>elif</code>/<code>else</code>) works like <code>if</code>, but children get ATL events: <code>on appear</code> (shown when the screen opens), <code>on show</code> (condition became true) and <code>on hide</code> (condition became false; the child plays it, then disappears and can't be clicked meanwhile).</p><h3>Drag and drop</h3><p>Ren'Py's <code>draggroup</code> and <code>drag</code>. Properties: <code>drag_name</code>, <code>child</code> (or <code>idle_child</code>/<code>hover_child</code>, or put displayables inside), <code>draggable</code>, <code>droppable</code>, <code>drag_raise</code> (default on), <code>mouse_drop</code>, <code>clicked</code>, <code>dragged</code>, <code>dropped</code>, plus <code>hover_glow</code> and <code>focus_mask</code> like imagebuttons. - <code>dragged</code> is called with <code>(drags, drop)</code>, <code>dropped</code> with <code>(drop, drags)</code>. Each is a dict with <code>drag_name</code>, <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code>; <code>drop</code> is None if released over nothing. - The callback is a C# function from <code>code/</code> (instead of Python), like <code>dragged Drops.OnItemDropped</code>. If it returns something, a <code>call screen</code> ends with it in <code>_return</code>. It can also be an action list, which runs when dropped on a target. - Extra: <code>drag_snap_back True</code> sends the drag back to where it was picked up if it isn't dropped on a target. See samples/drag-test.</p><h3>Finished-game features</h3><ul><li><strong>Splash screen:</strong> <code>label splashscreen:</code> runs before the main menu, like Ren'Py. Esc or a click skips it. <code>return</code> ends it.</li><li><strong>Main menu music:</strong> <code>define config.main_menu_music = "audio/theme.ogg"</code>.</li><li><strong>Auto-save:</strong> on every choice menu and when leaving to the main menu / quitting. Saves go on the <code>A</code> page (<code>auto-1</code> is the newest). <code>define config.has_autosave = False</code> turns it off; <code>define config.autosave_slots = 6</code> sets how many are kept.</li><li><strong>Save pages:</strong> the built-in save/load screens have <code>&lt; A Q 1 … 9 ></code> page links (auto, quick, numbered).</li><li><strong>"Are you sure?" confirms:</strong> overwriting a save, loading during play, deleting a save, Main Menu and Quit all ask first. Enter = Yes, Esc / right-click = No. Replace the box with your own <code>screen confirm(message, yes_action, no_action):</code> exactly like Ren'Py (see <code>samples/custom-gui-test/scripts/menus.rpy</code>).</li><li><strong><code>show text "Words" at truecenter</code></strong> and the built-in <code>black</code> / <code>white</code> images, as in Ren'Py.</li><li><strong>Name entry:</strong> <code>$ player_name = renpy.input("What's your name?", default="Mei", length=12)</code> (also <code>allow=</code>, <code>exclude=</code>, <code>mask=</code>). The answer is trimmed, like Ren'Py. The built-in box uses the text box band; a game's own <code>screen input(prompt):</code> with <code>input id "input"</code> replaces it. While typing, H / A / Tab are letters, not shortcuts.</li><li><strong>Notifications:</strong> <code>$ renpy.notify("Saved!")</code> or the <code>Notify("...")</code> action. Built-in: a band at the top left that fades in and out, like Ren'Py's. A game's own <code>screen notify(message):</code> replaces it (<code>timer 3.25 action Hide("notify")</code> works). Quick saves say "Quick save complete."</li><li><strong>Interpolation flags:</strong> <code>[name!u]</code> upper case, <code>!l</code> lower, <code>!c</code> capitalised, <code>!q</code> quotes text tags, <code>!t</code> translates.</li><li><strong>Side images:</strong> <code>define e = Character("Eileen", image="eileen")</code> plus files like <code>images/side/eileen.png</code> and <code>images/side/eileen happy.png</code> (or <code>image side eileen happy = "..."</code>). <code>e happy "Hi!"</code> shows the best match at the bottom left of the text box and remembers the expression for later lines. In a custom say screen use <code>add SideImage() xalign 0.0 yalign 1.0</code>, as in Ren'Py.</li><li><strong>Layered images:</strong> Ren'Py's <code>layeredimage</code> with <code>always</code>, <code>group</code> (<code>auto</code>, <code>multiple</code>), <code>attribute</code> (<code>default</code>, <code>null</code>, an image, <code>if_all</code> / <code>if_any</code> / <code>if_not</code>) and <code>if / elif / else</code> layers. Images without a name use Ren'Py's names: <code>mei_outfit_coat</code>, <code>mei_blush</code>. <code>show mei coat</code> swaps within the group and keeps the rest; <code>show mei -blush</code> removes one; <code>m happy "..."</code> works too. Groups and attributes also take <code>variant "x"</code>, <code>prefix "x"</code> and <code>at transform</code> (the layer's transform is used at its settled pose; an animated ATL <code>at</code> doesn't animate inside a layered image yet). Image names follow Ren'Py: name, group (left out for <code>multiple</code> groups), variant, attribute. See <code>samples/layered-test</code>.</li><li><strong>NVL mode:</strong> <code>define n = Character("Mei", kind=nvl)</code> (and <code>define narrator = Character(None, kind=nvl)</code> for NVL narration). Lines stack in a full-screen window, names on the left, until <code>nvl clear</code>. <code>define menu = nvl_menu</code> puts choices in the window. <code>gui/nvl.png</code> replaces the window background; a game's own <code>screen nvl(dialogue, items=None):</code> replaces the layout (each entry has who, what, who_id, what_id, like Ren'Py). See <code>samples/nvl-test</code>.</li><li><strong>window show / window hide / window auto</strong> (with optional <code>with</code> transition): <code>window show</code> keeps the empty text box up during pauses and scene changes.</li><li><strong>Keyboard and gamepad:</strong> arrow keys (or d-pad / left stick) move between buttons on every screen, built-in or custom, and Enter (or A) presses the one in focus, like Ren'Py. Moving the mouse hands control back to it. Gamepad: B / Start = game menu (or No), LB = roll back, RB = advance, RT held = skip, Y = hide the text box. Arrow keys along a focused bar move it, as in Ren'Py.</li><li><strong>Translations (Ren'Py style):</strong> the launcher's <strong>Generate Translations</strong> link (or <code>Game &lt;folder> --translate french</code>) writes <code>tl/french/*.rpy</code> with a <code>translate french &lt;id>:</code> block for every line and a <code>translate french strings:</code> block (old / new) for menu choices, screen text, <code>_()</code> strings and the engine's own labels. Run it again after adding lines: only new ones are added. Pick the language with the <code>Language("french")</code> action (<code>Language(None)</code> = the original), or a default with <code>define config.language = "french"</code>; the choice is remembered.</li><li><strong>Furigana / ruby text:</strong> <code>{rb}東京{/rb}{rt}とうきょう{/rt}</code>, like Ren'Py. Japanese text needs a font that has the characters (<code>{font=fonts/yourfont.ttf}</code> or a game font).</li></ul></section><hr class=rule><section class=doc id=plugins><h2>Plugins</h2><p>A plugin adds new script statements, new checks for conditions and new saved variables. Inventory, money, shops and the map are built in; use plugins for everything else (reputation, affection meters, quests, a phone, a calendar...).</p><h3>Example</h3><pre class=script><code>using CVNEngine.Plugins;
 
 public class ReputationPlugin : IVnPlugin
 {
-    public string Name =&gt; &quot;Reputation&quot;;
+    public string Name => "Reputation";
 
     public void Register(PluginRegistry registry)
     {
-        registry.DeclareVariable(&quot;reputation&quot;, 0);
-        registry.AddCommand(&quot;rep&quot;, (ctx, args) =&gt; ctx.Add(&quot;reputation&quot;, args.Number(0)), minArgs: 1, maxArgs: 1);
-        registry.AddFunction(&quot;liked&quot;, (ctx, args) =&gt; ctx.GetNumber(&quot;reputation&quot;) &gt;= 10);
+        registry.DeclareVariable("reputation", 0);
+        registry.AddCommand("rep", (ctx, args) => ctx.Add("reputation", args.Number(0)), minArgs: 1, maxArgs: 1);
+        registry.AddFunction("liked", (ctx, args) => ctx.GetNumber("reputation") >= 10);
     }
 }
-</code></pre>
-<p>In a script:</p>
-<pre class="script"><code>rep 2
+</code></pre><p>In a script:</p><pre class=script><code>rep 2
 if liked():
-    mei &quot;Everyone in town is talking about you. Nicely, for once.&quot;
-&quot;Reputation: [reputation]&quot;
-</code></pre>
-<p><code>reputation</code> is saved with the game automatically, and <code>rep</code>, <code>liked()</code> and <code>reputation</code> are checked by
-<code>vn check</code> like built-in ones.</p>
-<h3>Making one</h3>
-<ol>
-<li>Copy <code>samples/ReputationPlugin</code> and rename it.</li>
-<li><code>dotnet build</code> it.</li>
-<li>Copy the built <code>.dll</code> (from <code>bin/Debug/net8.0/</code>) into your game's <code>plugins/</code> folder.</li>
-</ol>
-<h3>What a plugin can use</h3>
-<p><code>PluginRegistry</code>:</p>
-<ul>
-<li><code>DeclareVariable(name, startValue)</code>: a saved variable.</li>
-<li><code>AddCommand(name, handler, minArgs, maxArgs)</code>: a statement. Arguments are expressions, so <code>rep 2 * bonus</code> works.</li>
-<li><code>AddFunction(name, handler)</code>: a check usable in <code>if</code>, menu conditions and <code>[name]</code> text.</li>
-</ul>
-<p><code>PluginContext</code> (passed to handlers):</p>
-<ul>
-<li><code>Get(name)</code>, <code>Set(name, value)</code>, <code>GetNumber(name)</code>, <code>Add(name, delta)</code></li>
-<li><code>Count(item)</code>, <code>GiveItem(item, n)</code>, <code>TakeItem(item, n)</code></li>
-<li><code>State</code> (everything that is saved) and <code>Database</code> (everything in data/).</li>
-</ul>
-<p>Values are <code>double</code>, <code>string</code>, <code>bool</code>, <code>null</code>, lists and dictionaries, so they always save cleanly.</p></section><hr class=rule><section id="store-and-updates" class="doc"><h2>The plugin store and updates</h2><h3>Plugins in the launcher</h3>
-<p>Plugins are downloaded from the plugin website only. The launcher manages the ones you have: select a project, click <strong>Plugins</strong>.
-- <strong>Add to Project</strong> copies the plugin into the project: <code>code/plugins/&lt;id&gt;/</code> (C# files + plugin.yaml), <code>scripts/plugins/&lt;id&gt;/</code>,
-  and any <code>plugins/*.dll</code>, <code>images/</code>, <code>audio/</code>, <code>data/</code>, <code>gui/</code>.
-- <strong>Turn Off / Turn On</strong> parks the plugin's files in <code>plugins-off/&lt;id&gt;/</code> (the game ignores them) and puts them back.
-- <strong>Update to vX</strong> appears when your plugins folder has a newer version than the project's copy.
-- <strong>Remove</strong> moves the plugin's files to the Recycle Bin / Trash.</p>
-<p>The list comes from the engine's own <code>plugins/</code> folder (Affection, Achievements, Day Clock ship with it) and your plugins
-folder, <code>Documents/CVNEngine Plugins/</code>. A plugin .zip from the website put in that folder unpacks itself on Refresh
-(the zip moves to <code>unpacked zips/</code>).</p>
-<h3>Making a plugin</h3>
-<p>A folder with:</p>
-<pre class="script"><code>my-plugin/
-  plugin.yaml        name, version, author, description, usage (one line each, &quot;key: value&quot;)
+    mei "Everyone in town is talking about you. Nicely, for once."
+"Reputation: [reputation]"
+</code></pre><p><code>reputation</code> is saved with the game automatically, and <code>rep</code>, <code>liked()</code> and <code>reputation</code> are checked by <code>vn check</code> like built-in ones.</p><h3>Making one</h3><ol><li>Copy <code>samples/ReputationPlugin</code> and rename it.</li><li><code>dotnet build</code> it.</li><li>Copy the built <code>.dll</code> (from <code>bin/Debug/net8.0/</code>) into your game's <code>plugins/</code> folder.</li></ol><h3>What a plugin can use</h3><p><code>PluginRegistry</code>:</p><ul><li><code>DeclareVariable(name, startValue)</code>: a saved variable.</li><li><code>AddCommand(name, handler, minArgs, maxArgs)</code>: a statement. Arguments are expressions, so <code>rep 2 * bonus</code> works.</li><li><code>AddFunction(name, handler)</code>: a check usable in <code>if</code>, menu conditions and <code>[name]</code> text.</li></ul><p><code>PluginContext</code> (passed to handlers):</p><ul><li><code>Get(name)</code>, <code>Set(name, value)</code>, <code>GetNumber(name)</code>, <code>Add(name, delta)</code></li><li><code>Count(item)</code>, <code>GiveItem(item, n)</code>, <code>TakeItem(item, n)</code></li><li><code>State</code> (everything that is saved) and <code>Database</code> (everything in data/).</li></ul><p>Values are <code>double</code>, <code>string</code>, <code>bool</code>, <code>null</code>, lists and dictionaries, so they always save cleanly.</p></section><hr class=rule><section class=doc id=store-and-updates><h2>The plugin store and updates</h2><h3>Plugins in the launcher</h3><p>Plugins are downloaded from the plugin website only. The launcher manages the ones you have: select a project, click <strong>Plugins</strong>. - <strong>Add to Project</strong> copies the plugin into the project: <code>code/plugins/&lt;id>/</code> (C# files + plugin.yaml), <code>scripts/plugins/&lt;id>/</code>, and any <code>plugins/*.dll</code>, <code>images/</code>, <code>audio/</code>, <code>data/</code>, <code>gui/</code>. - <strong>Turn Off / Turn On</strong> parks the plugin's files in <code>plugins-off/&lt;id>/</code> (the game ignores them) and puts them back. - <strong>Update to vX</strong> appears when your plugins folder has a newer version than the project's copy. - <strong>Remove</strong> moves the plugin's files to the Recycle Bin / Trash.</p><p>The list comes from the engine's own <code>plugins/</code> folder (Affection, Achievements, Day Clock ship with it) and your plugins folder, <code>Documents/CVNEngine Plugins/</code>. A plugin .zip from the website put in that folder unpacks itself on Refresh (the zip moves to <code>unpacked zips/</code>).</p><h3>Making a plugin</h3><p>A folder with:</p><pre class=script><code>my-plugin/
+  plugin.yaml        name, version, author, description, usage (one line each, "key: value")
   code/*.cs          C# game code (GameCode classes, static functions), compiled with the game
   scripts/*.rpy      optional screens / labels
   plugins/*.dll      optional prebuilt plugins
-</code></pre>
-<p>Zip the folder's contents to publish it.</p>
-<h3>Plugin website link and engine updates (launcher.json)</h3>
-<p>Put <code>launcher.json</code> next to the engine (or in the user's settings folder, <code>%APPDATA%/CVNEngine/</code>):</p>
-<pre class="script"><code>{ &quot;plugin_website_url&quot;: &quot;https://example.com/plugins&quot;,
-  &quot;update_feed_url&quot;:  &quot;https://example.com/engine/latest.json&quot; }
-</code></pre>
-<p>With no URLs, the launcher works offline as before.</p>
-<p>Update feed:</p>
-<pre class="script"><code>{ &quot;version&quot;: &quot;0.2.0&quot;, &quot;notes&quot;: &quot;What's new&quot;,
-  &quot;windows&quot;: { &quot;url&quot;: &quot;https://.../CVNEngine-0.2.0-Setup.exe&quot;, &quot;sha256&quot;: &quot;&lt;hex&gt;&quot; },
-  &quot;mac&quot;: { ... }, &quot;linux&quot;: { ... } }
-</code></pre>
-<p>Downloads must be https and match their sha256, or they are deleted. A newer version shows "Update to x.y.z" at the bottom
-of the launcher; on Windows it runs the new installer (projects are never touched).</p></section></div></div></main>
-<footer><div class="wrap">
-  <span>CVNEngine+ 0.1.2 &nbsp;&middot;&nbsp; Free to use. Games you make are yours.</span>
-  <nav><a href="download.html">Download</a><a href="plugins.html">Plugins</a><a href="updates/feed.json">Update feed</a></nav>
-</div></footer>
-<script src="assets/site.js"></script>
-</body>
-</html>
+</code></pre><p>Zip the folder's contents to publish it.</p><h3>Plugin website link and engine updates (launcher.json)</h3><p>Put <code>launcher.json</code> next to the engine (or in the user's settings folder, <code>%APPDATA%/CVNEngine/</code>):</p><pre class=script><code>{ "plugin_website_url": "https://example.com/plugins",
+  "update_feed_url":  "https://example.com/engine/latest.json" }
+</code></pre><p>With no URLs, the launcher works offline as before.</p><p>Update feed:</p><pre class=script><code>{ "version": "0.2.0", "notes": "What's new",
+  "windows": { "url": "https://.../CVNEngine-0.2.0-Setup.exe", "sha256": "&lt;hex>" },
+  "mac": { ... }, "linux": { ... } }
+</code></pre><p>Downloads must be https and match their sha256, or they are deleted. A newer version shows "Update to x.y.z" at the bottom of the launcher; on Windows it runs the new installer (projects are never touched).</p></section></div></div></main><footer><div class=wrap><span>© 2026 Covex. All rights reserved.  ·  CVNEngine+ 0.1.4 is free to use, and the games you make with it are yours.</span><nav><a href=download.html>Download</a><a href=plugins.html>Plugins</a><a href=updates/feed.json>Update feed</a></nav></div></footer><script src=assets/site.js></script></body></html>

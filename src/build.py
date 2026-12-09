@@ -1,6 +1,7 @@
 """Builds the site: wraps each page body in src/ with the shared head, top bar and footer.
-Run: python3 src/build.py   (writes index.html, download.html, plugins.html next to src/)"""
-import pathlib, re, markdown, sys
+Run: python3 src/build.py   (needs: pip install markdown minify-html rjsmin rcssmin)
+Readable sources live in src/; the published pages, assets/style.css and assets/site.js are minified copies."""
+import pathlib, re, markdown, sys, minify_html, rjsmin, rcssmin
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from rename import rename  # engine docs still say VnEngine; show the new name
 DOCS = pathlib.Path("/mnt/project-files/vn-engine/docs")  # engine docs are the source of truth
@@ -31,7 +32,7 @@ try{{var f=/intro=1/.test(location.search);if(f||(!localStorage.getItem('cvn-int
 """
 foot = """
 <footer><div class="wrap">
-  <span>CVNEngine+ 0.1.2 &nbsp;&middot;&nbsp; Free to use. Games you make are yours.</span>
+  <span>&copy; 2026 Covex. All rights reserved. &nbsp;&middot;&nbsp; CVNEngine+ 0.1.4 is free to use, and the games you make with it are yours.</span>
   <nav><a href="download.html">Download</a><a href="plugins.html">Plugins</a><a href="updates/feed.json">Update feed</a></nav>
 </div></footer>
 <script src="assets/site.js"></script>
@@ -65,8 +66,15 @@ for name, title in pages.items():
     links = "".join(f'<a href="{h.split("#")[0]}.html{"#"+h.split("#")[1] if "#" in h else ""}"{" class=on" if h == name else ""}>{t}</a>' for h, t in nav)
     body = docs_page() if name == "docs" else (root / "src" / f"{name}.html").read_text()
     if "{{RELEASE_NOTES}}" in body:   # the newest release's notes, from src/release-notes.md
-        md = re.sub(r"^# (.*)\n+Released (.*?)\.(.*)\n", r'### \1 <span class="faint small">&nbsp;\2</span>\n', (root / "src" / "release-notes.md").read_text(), count=1, flags=re.M)
+        md = re.sub(r"^# (.*?)(?: \(earlier\))?\n+Released (.*?)\.(.*)\n", r'### \1 <span class="faint small">&nbsp;\2</span>\n', (root / "src" / "release-notes.md").read_text(), flags=re.M)
         md = re.sub(r"^## ", "#### ", md, flags=re.M)
         body = body.replace("{{RELEASE_NOTES}}", markdown.markdown(md))
-    (root / f"{name}.html").write_text(head.format(title=title, links=links, intro=INTRO) + body + foot)
+    html = head.format(title=title, links=links, intro=INTRO) + body + foot
+    html = minify_html.minify(html, minify_js=True, minify_css=True, keep_closing_tags=True, keep_html_and_head_opening_tags=True)
+    (root / f"{name}.html").write_text(html)
     print("built", name)
+
+# Styles and script: minified from src/
+(root / "assets" / "style.css").write_text(rcssmin.cssmin((root / "src" / "style.css").read_text()))
+(root / "assets" / "site.js").write_text(rjsmin.jsmin((root / "src" / "site.js").read_text()))
+print("built assets")

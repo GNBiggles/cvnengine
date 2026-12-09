@@ -1,143 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CVNEngine+: a visual novel engine</title>
-<meta name="description" content="CVNEngine+ is a free desktop engine for making visual novels, in the style of Ren'Py, with inventory, shops, maps and plugins built in.">
-<link rel="icon" href="assets/img/brand/favicon.ico" sizes="48x48">
-<link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css">
-<script>try{if(/theme=light/.test(location.search)||localStorage.getItem('vn-theme')==='light')document.documentElement.classList.add('light')}catch(e){}
-try{var f=/intro=1/.test(location.search);if(f||(!localStorage.getItem('cvn-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('intro')}catch(e){}</script>
-</head>
-<body>
-<div id="intro" aria-hidden="true">
-<video playsinline preload="auto"><source src="assets/video/intro.webm" type="video/webm"><source src="assets/video/intro.mp4" type="video/mp4"></video>
-<div class="lockup"><img class="lock-mark" src="assets/img/brand/mark.svg" alt=""><img class="lock-name" src="assets/img/brand/cvnengine-text-for-dark-bg.svg" alt=""><span class="lock-sub">COVEX VISUAL NOVEL ENGINE</span></div>
-<button class="intro-sound" type="button" hidden>Sound on</button></div>
-<header class="top"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="CVNEngine+"><img id="navMark" src="assets/img/brand/mark.svg" alt=""><span id="navText"><img class="dark-only" src="assets/img/brand/cvnengine-text-for-dark-bg.svg" alt="CVNEngine+"><img class="light-only" src="assets/img/brand/cvnengine-text-for-light-bg.svg" alt=""></span></a>
-  <nav class="nav"><a href="download.html">Download</a><a href="plugins.html">Plugins</a><a href="docs.html">Docs</a><a href="download.html#changes">What's new</a></nav>
-  <button class="theme" type="button">Light mode</button>
-</div></header>
-<main>
-<div class="wrap hero">
-  <h1>Make visual novels the way you already know how.</h1>
-  <p class="lead">CVNEngine+ is a free desktop engine with Ren'Py-style scripts, and the systems you usually have to build yourself already inside: inventory, money, shops, maps and clickable scenes.</p>
-  <div class="cta">
-    <a class="main" href="download.html">Download for Windows</a>
-    <span class="sub">Version 0.1.2 &nbsp;&middot;&nbsp; 76 MB &nbsp;&middot;&nbsp; <a href="download.html#other">Mac and Linux</a></span>
-  </div>
-  <div class="shot"><img src="assets/img/hero.jpg" alt="A night street with a lit shop front, from a game made in CVNEngine+" width="1600" height="900"></div>
-</div>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta content="width=device-width,initial-scale=1" name=viewport><title>CVNEngine+: a visual novel engine</title><meta content="CVNEngine+ is a free desktop engine for making visual novels, in the style of Ren'Py, with inventory, shops, maps and plugins built in." name=description><link href=assets/img/brand/favicon.ico rel=icon sizes=48x48><link href=assets/img/brand/favicon.svg rel=icon type=image/svg+xml><link href=assets/img/brand/apple-touch-icon.png rel=apple-touch-icon><link href=assets/style.css rel=stylesheet><script>try{(/theme=light/.test(location.search)||localStorage.getItem(`vn-theme`)===`light`)&&document.documentElement.classList.add(`light`)}catch{}try{(/intro=1/.test(location.search)||!localStorage.getItem(`cvn-intro-seen`)&&!matchMedia(`(prefers-reduced-motion: reduce)`).matches)&&document.documentElement.classList.add(`intro`)}catch{}</script></head><body><div aria-hidden=true id=intro><video playsinline preload=auto><source src=assets/video/intro.webm type=video/webm><source src=assets/video/intro.mp4 type=video/mp4></video><div class=lockup><img alt class=lock-mark src=assets/img/brand/mark.svg><img alt class=lock-name src=assets/img/brand/cvnengine-text-for-dark-bg.svg><span class=lock-sub>COVEX VISUAL NOVEL ENGINE</span></div><button class=intro-sound hidden type=button>Sound on</button></div><header class=top><div class=wrap><a aria-label=CVNEngine+ class=brand href=index.html><img alt id=navMark src=assets/img/brand/mark.svg><span id=navText><img alt=CVNEngine+ class=dark-only src=assets/img/brand/cvnengine-text-for-dark-bg.svg><img alt class=light-only src=assets/img/brand/cvnengine-text-for-light-bg.svg></span></a><nav class=nav><a href=download.html>Download</a><a href=plugins.html>Plugins</a><a href=docs.html>Docs</a><a href=download.html#changes>What's new</a></nav><button class=theme type=button>Light mode</button></div></header><main><div class="wrap hero"><h1>Make visual novels the way you already know how.</h1><p class=lead>CVNEngine+ is a free desktop engine with Ren'Py-style scripts, and the systems you usually have to build yourself already inside: inventory, money, shops, maps and clickable scenes.</p><div class=cta><a class=main href=download.html>Download for Windows</a><span class=sub>Version 0.1.4  ·  76 MB  ·  <a href=download.html#other>Mac and Linux</a></span></div><div class=shot><img alt="A night street with a lit shop front, from a game made in CVNEngine+" height=900 src=assets/img/hero.jpg width=1600></div></div><section><div class=wrap><h2>Everything a visual novel needs</h2><p class=section-sub>If Ren'Py can do it, CVNEngine+ does it too. Then it adds the parts every game ends up writing by hand.</p><div class=cols><div><h3>Story</h3><ul><li>Ren'Py-style scripts<span>label, menu, show, scene, with, call</span></li><li>Layered and side images<span>expressions from parts, faces in the text box</span></li><li>ADV and NVL modes<span>with text tags, furigana and translations</span></li><li>Transitions and ATL<span>fade, dissolve, moves, zooms</span></li></ul></div><div><h3>Game systems</h3><ul><li>Inventory and money<span>give, take, buy, has()</span></li><li>Shops<span>show items, pick one, pay</span></li><li>Town maps<span>areas that light up on hover</span></li><li>Clickable scenes<span>items that glow when you point at them</span></li></ul></div><div><h3>For you, the maker</h3><ul><li>Errors before you play<span>file, line and a "did you mean"</span></li><li>Reload with F5<span>without losing your place</span></li><li>C# game code and plugins<span>for anything the engine doesn't do yet</span></li><li>One-click builds<span>Windows, Mac and Linux, upload anywhere</span></li></ul></div></div></div></section><hr class=rule><section id=docs><div class="wrap split"><div><h2>Scripts that read like the story</h2><p>If you have written Ren'Py, you can write CVNEngine+. Shops, items and checks are single lines, not pages of Python.</p><p>Run <code>vn check</code> or press Check Script in the launcher, and every unknown label, image, item or variable is listed before a player ever sees it.</p><p><a href=docs.html>Read the scripting guide</a></p></div><pre class=script><span class=k>define</span> <span class=n>kaede</span> = Character(<span class=s>"Kaede"</span>)
+<span class=k>default</span> <span class=n>helped_rin</span> = False
 
-<section><div class="wrap">
-  <h2>Everything a visual novel needs</h2>
-  <p class="section-sub">If Ren'Py can do it, CVNEngine+ does it too. Then it adds the parts every game ends up writing by hand.</p>
-  <div class="cols">
-    <div>
-      <h3>Story</h3>
-      <ul>
-        <li>Ren'Py-style scripts<span>label, menu, show, scene, with, call</span></li>
-        <li>Layered and side images<span>expressions from parts, faces in the text box</span></li>
-        <li>ADV and NVL modes<span>with text tags, furigana and translations</span></li>
-        <li>Transitions and ATL<span>fade, dissolve, moves, zooms</span></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Game systems</h3>
-      <ul>
-        <li>Inventory and money<span>give, take, buy, has()</span></li>
-        <li>Shops<span>show items, pick one, pay</span></li>
-        <li>Town maps<span>areas that light up on hover</span></li>
-        <li>Clickable scenes<span>items that glow when you point at them</span></li>
-      </ul>
-    </div>
-    <div>
-      <h3>For you, the maker</h3>
-      <ul>
-        <li>Errors before you play<span>file, line and a "did you mean"</span></li>
-        <li>Reload with F5<span>without losing your place</span></li>
-        <li>C# game code and plugins<span>for anything the engine doesn't do yet</span></li>
-        <li>One-click builds<span>Windows, Mac and Linux, upload anywhere</span></li>
-      </ul>
-    </div>
-  </div>
-</div></section>
+<span class=k>label</span> start:
+    <span class=k>scene</span> bg street_night <span class=k>with</span> fade
+    <span class=s>"Mid-autumn. The night of the full moon."</span>
+    <span class=k>show</span> kaede smile
+    kaede <span class=s>"We close at ten. Want anything first?"</span>
 
-<hr class="rule">
+    <span class=k>shop</span> counter              <span class=c># the built-in shop screen</span>
 
-<section id="docs"><div class="wrap split">
-  <div>
-    <h2>Scripts that read like the story</h2>
-    <p>If you have written Ren'Py, you can write CVNEngine+. Shops, items and checks are single lines, not pages of Python.</p>
-    <p>Run <code>vn check</code> or press Check Script in the launcher, and every unknown label, image, item or variable is listed before a player ever sees it.</p>
-    <p><a href="docs.html">Read the scripting guide</a></p>
-  </div>
-  <pre class="script"><span class="k">define</span> <span class="n">kaede</span> = Character(<span class="s">"Kaede"</span>)
-<span class="k">default</span> <span class="n">helped_rin</span> = False
+    <span class=k>if</span> has(<span class=s>"silver_hairpin"</span>) <span class=k>and</span> money >= 300:
+        kaede <span class=s>"That one suits you."</span>
 
-<span class="k">label</span> start:
-    <span class="k">scene</span> bg street_night <span class="k">with</span> fade
-    <span class="s">"Mid-autumn. The night of the full moon."</span>
-    <span class="k">show</span> kaede smile
-    kaede <span class="s">"We close at ten. Want anything first?"</span>
-
-    <span class="k">shop</span> counter              <span class="c"># the built-in shop screen</span>
-
-    <span class="k">if</span> has(<span class="s">"silver_hairpin"</span>) <span class="k">and</span> money >= 300:
-        kaede <span class="s">"That one suits you."</span>
-
-    <span class="k">menu</span>:
-        <span class="s">"Help Rin pack the parcels"</span>:
-            <span class="k">$</span> helped_rin = True
-            <span class="k">jump</span> packing
-        <span class="s">"Head home"</span>:
-            <span class="k">jump</span> walk_home</pre>
-</div></section>
-
-<hr class="rule">
-
-<section><div class="wrap">
-  <h2>Made for interaction, still a visual novel</h2>
-  <p class="section-sub">Reading comes first. Shops, drag and drop and clickable items sit on top when a scene needs them.</p>
-  <div class="gallery">
-    <figure><img src="assets/img/shop.jpg" alt="Shop screen" loading="lazy"><figcaption>Built-in shop with a wallet</figcaption></figure>
-    <figure><img src="assets/img/hover.jpg" alt="An item glowing on hover" loading="lazy"><figcaption>Items glow when you point at them</figcaption></figure>
-    <figure><img src="assets/img/drag.jpg" alt="Drag and drop" loading="lazy"><figcaption>Drag and drop</figcaption></figure>
-    <figure><img src="assets/img/side.jpg" alt="Side image in the text box" loading="lazy"><figcaption>Side images</figcaption></figure>
-    <figure><img src="assets/img/nvl.jpg" alt="NVL mode" loading="lazy"><figcaption>NVL mode</figcaption></figure>
-    <figure><img src="assets/img/history.jpg" alt="History log" loading="lazy"><figcaption>History, saves, rollback</figcaption></figure>
-  </div>
-</div></section>
-
-<hr class="rule">
-
-<section><div class="wrap split rev">
-  <div class="shot"><img class="dark-only" src="assets/img/launcher-dark.jpg" alt="The CVNEngine+ launcher" loading="lazy"><img class="light-only" src="assets/img/launcher-light.jpg" alt="The CVNEngine+ launcher in light mode" loading="lazy"></div>
-  <div>
-    <h2>A quiet launcher</h2>
-    <p>Create a project, open its folders, check for errors, build downloads and launch, all from one window. Dark or light, your choice.</p>
-    <p>Plugins you download from this site are added to a project with one click, and the launcher tells you when a new engine version is out.</p>
-    <p><a href="plugins.html">Browse plugins</a></p>
-  </div>
-</div></section>
-
-<hr class="rule">
-
-<section><div class="wrap">
-  <h2>Start your first project</h2>
-  <p class="section-sub">Install, press Create New Project, type a name. You'll be reading your own first line in a minute.</p>
-  <div class="cta"><a class="main" href="download.html">Download CVNEngine+ 0.1.2</a><span class="sub">No admin rights, nothing else to install</span></div>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-  <span>CVNEngine+ 0.1.2 &nbsp;&middot;&nbsp; Free to use. Games you make are yours.</span>
-  <nav><a href="download.html">Download</a><a href="plugins.html">Plugins</a><a href="updates/feed.json">Update feed</a></nav>
-</div></footer>
-<script src="assets/site.js"></script>
-</body>
-</html>
+    <span class=k>menu</span>:
+        <span class=s>"Help Rin pack the parcels"</span>:
+            <span class=k>$</span> helped_rin = True
+            <span class=k>jump</span> packing
+        <span class=s>"Head home"</span>:
+            <span class=k>jump</span> walk_home</pre></div></section><hr class=rule><section><div class=wrap><h2>Made for interaction, still a visual novel</h2><p class=section-sub>Reading comes first. Shops, drag and drop and clickable items sit on top when a scene needs them.</p><div class=gallery><figure><img alt="Shop screen" loading=lazy src=assets/img/shop.jpg><figcaption>Built-in shop with a wallet</figcaption></figure><figure><img alt="An item glowing on hover" loading=lazy src=assets/img/hover.jpg><figcaption>Items glow when you point at them</figcaption></figure><figure><img alt="Drag and drop" loading=lazy src=assets/img/drag.jpg><figcaption>Drag and drop</figcaption></figure><figure><img alt="Side image in the text box" loading=lazy src=assets/img/side.jpg><figcaption>Side images</figcaption></figure><figure><img alt="NVL mode" loading=lazy src=assets/img/nvl.jpg><figcaption>NVL mode</figcaption></figure><figure><img alt="History log" loading=lazy src=assets/img/history.jpg><figcaption>History, saves, rollback</figcaption></figure></div></div></section><hr class=rule><section><div class="wrap split rev"><div class=shot><img alt="The CVNEngine+ launcher" class=dark-only loading=lazy src=assets/img/launcher-dark.jpg><img alt="The CVNEngine+ launcher in light mode" class=light-only loading=lazy src=assets/img/launcher-light.jpg></div><div><h2>A quiet launcher</h2><p>Create a project, open its folders, check for errors, build downloads and launch, all from one window. Dark or light, your choice.</p><p>Plugins you download from this site are added to a project with one click, and the launcher tells you when a new engine version is out.</p><p><a href=plugins.html>Browse plugins</a></p></div></div></section><hr class=rule><section><div class=wrap><h2>Start your first project</h2><p class=section-sub>Install, press Create New Project, type a name. You'll be reading your own first line in a minute.</p><div class=cta><a class=main href=download.html>Download CVNEngine+ 0.1.4</a><span class=sub>No admin rights, nothing else to install</span></div></div></section></main><footer><div class=wrap><span>© 2026 Covex. All rights reserved.  ·  CVNEngine+ 0.1.4 is free to use, and the games you make with it are yours.</span><nav><a href=download.html>Download</a><a href=plugins.html>Plugins</a><a href=updates/feed.json>Update feed</a></nav></div></footer><script src=assets/site.js></script></body></html>

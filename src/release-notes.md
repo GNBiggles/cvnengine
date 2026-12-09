@@ -1,4 +1,25 @@
-# CVNEngine+ 0.1.2
+# CVNEngine+ 0.1.4
+
+Released 9 December 2026. Windows installer: CVNEngine-0.1.4-Setup.exe (also as a .zip).
+
+## Fixes
+- Character names fill in variables: `define p = Character("[player_name]")` shows the name the player typed,
+  not "[player_name]" (also for `"[name]" "line"` speakers and the History screen).
+- Text styles set without a state prefix now win over the default button colours, like in Ren'Py:
+  `textbutton "Go" text_color "#f00"` and a game's own `style ..._button_text: color ...` are no longer ignored.
+- `$ quick_menu = False` hides the quick menu (for end cards and cutscenes); `True` brings it back.
+- The launcher's Edit File list shows .rpy scripts as well as .vns.
+
+# CVNEngine+ 0.1.3 (earlier)
+
+Released 9 December 2026. Windows installer: CVNEngine-0.1.3-Setup.exe (also as a .zip).
+
+## Plugin and game code
+- C# namespaces are now **CVNEngine.*** (`using CVNEngine.Plugins;`, `CVNEngine.Runtime`, ...), matching the
+  engine's name. Code that still says `using VnEngine...;` keeps compiling, so nothing needs changing.
+- Docs, plugin examples and samples all use the CVNEngine+ name now.
+
+# CVNEngine+ 0.1.2 (earlier)
 
 Released 9 December 2026. Windows installer: CVNEngine-0.1.2-Setup.exe (also as a .zip).
 
